@@ -1,65 +1,644 @@
-import Image from "next/image";
+import { InquiryForm } from "@/components/inquiry-form";
+
+const GREEN = "#4A7C59";
+const CREAM = "#F7F5F0";
+const DARK = "#1A1A1A";
+const MUTED = "#5A5A5A";
+const BORDER = "#E8E4DC";
+const DARK_GREEN = "#2F4A38";
+
+function Wordmark({ light = false }: { light?: boolean }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
+        fontWeight: 800,
+        fontSize: 22,
+        letterSpacing: "-0.02em",
+        color: light ? "#FFFFFF" : GREEN,
+      }}
+    >
+      <span style={{ fontSize: 24 }}>🌿</span>
+      Agnes
+    </div>
+  );
+}
+
+const sectionPad: React.CSSProperties = {
+  padding: "clamp(64px, 9vw, 112px) clamp(20px, 6vw, 80px)",
+};
+
+const maxWrap: React.CSSProperties = {
+  maxWidth: 1120,
+  margin: "0 auto",
+  width: "100%",
+};
+
+const eyebrow: React.CSSProperties = {
+  textTransform: "uppercase",
+  letterSpacing: "0.12em",
+  fontSize: 13,
+  fontWeight: 700,
+  color: GREEN,
+  marginBottom: 16,
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main style={{ background: "#FFFFFF" }}>
+      {/* SECTION 1 — HERO */}
+      <section
+        style={{
+          background: CREAM,
+          minHeight: "100vh",
+          display: "flex",
+          flexDirection: "column",
+          position: "relative",
+        }}
+      >
+        <header
+          style={{
+            padding: "24px clamp(20px, 6vw, 80px)",
+          }}
+        >
+          <Wordmark />
+        </header>
+
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            padding: "40px clamp(20px, 6vw, 80px) 80px",
+          }}
+        >
+          <div style={{ maxWidth: 760 }}>
+            <h1
+              style={{
+                fontSize: "clamp(2.6rem, 7vw, 4.75rem)",
+                fontWeight: 800,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.05,
+                color: DARK,
+                margin: "0 0 24px",
+              }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Life After the IEP.
+            </h1>
+            <p
+              style={{
+                fontSize: "clamp(1.1rem, 2.4vw, 1.5rem)",
+                color: MUTED,
+                lineHeight: 1.5,
+                margin: "0 0 40px",
+              }}
             >
-              Learning
-            </a>{" "}
-            center.
+              Helping Georgia families navigate adult disability services with
+              confidence.
+            </p>
+            <div
+              style={{
+                display: "flex",
+                gap: 16,
+                justifyContent: "center",
+                flexWrap: "wrap",
+              }}
+            >
+              <a
+                href="#inquiry"
+                style={{
+                  background: GREEN,
+                  color: "white",
+                  padding: "16px 32px",
+                  borderRadius: 14,
+                  fontSize: 17,
+                  fontWeight: 700,
+                }}
+              >
+                Get Your Free Guide
+              </a>
+              <a
+                href="#providers"
+                style={{
+                  background: "transparent",
+                  color: DARK,
+                  padding: "16px 32px",
+                  borderRadius: 14,
+                  fontSize: 17,
+                  fontWeight: 700,
+                  border: `1px solid ${BORDER}`,
+                }}
+              >
+                I am a Provider
+              </a>
+            </div>
+            <p style={{ marginTop: 24, fontSize: 14, color: MUTED }}>
+              Free. No spam. No sales pressure.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2 — THE MOMENT */}
+      <section style={{ ...sectionPad, background: "#FFFFFF" }}>
+        <div style={{ ...maxWrap, maxWidth: 780, textAlign: "center" }}>
+          <p
+            style={{
+              fontSize: "clamp(1.3rem, 3vw, 1.9rem)",
+              color: DARK,
+              lineHeight: 1.5,
+              fontWeight: 500,
+              margin: "0 0 40px",
+            }}
+          >
+            Every year in Georgia thousands of students with IDD graduate from
+            high school.
+          </p>
+          <blockquote
+            style={{
+              borderLeft: `4px solid ${GREEN}`,
+              paddingLeft: 28,
+              margin: "0 0 40px",
+              textAlign: "left",
+            }}
+          >
+            <p
+              style={{
+                fontSize: "clamp(1.6rem, 4vw, 2.5rem)",
+                fontWeight: 700,
+                letterSpacing: "-0.02em",
+                color: DARK,
+                lineHeight: 1.25,
+                margin: 0,
+              }}
+            >
+              &ldquo;On Friday they had a classroom. On Monday they have
+              nothing.&rdquo;
+            </p>
+          </blockquote>
+          <p
+            style={{
+              fontSize: "clamp(1.05rem, 2.2vw, 1.25rem)",
+              color: MUTED,
+              lineHeight: 1.6,
+              margin: 0,
+            }}
+          >
+            Most families are completely unprepared. We were too. That is why we
+            built this.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      {/* SECTION 3 — THREE PATHS */}
+      <section style={{ ...sectionPad, background: CREAM }}>
+        <div style={maxWrap}>
+          <div style={{ textAlign: "center", marginBottom: 56 }}>
+            <div style={eyebrow}>Where are you today?</div>
+            <h2
+              style={{
+                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                color: DARK,
+                margin: 0,
+              }}
+            >
+              Start where you are
+            </h2>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gap: 24,
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {[
+              {
+                icon: "🎓",
+                title: "Just graduated?",
+                body: "The school supports have ended and you are not sure what comes next. Start here to understand your options and first steps.",
+              },
+              {
+                icon: "⏳",
+                title: "On the waiting list?",
+                body: "You have applied for a NOW or COMP waiver and you are waiting. Learn what to do while you wait and how to prepare.",
+              },
+              {
+                icon: "🌱",
+                title: "Ready for day program?",
+                body: "You are looking for a meaningful day program with community, structure, and support. Let us help you find the right fit.",
+              },
+            ].map((card) => (
+              <div
+                key={card.title}
+                style={{
+                  background: "#FFFFFF",
+                  border: `1px solid ${BORDER}`,
+                  borderRadius: 20,
+                  padding: 32,
+                }}
+              >
+                <div style={{ fontSize: 40, marginBottom: 20 }}>
+                  {card.icon}
+                </div>
+                <h3
+                  style={{
+                    fontSize: 22,
+                    fontWeight: 700,
+                    color: DARK,
+                    margin: "0 0 12px",
+                  }}
+                >
+                  {card.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: 16,
+                    color: MUTED,
+                    lineHeight: 1.6,
+                    margin: 0,
+                  }}
+                >
+                  {card.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4 — FREE RESOURCES */}
+      <section
+        style={{ ...sectionPad, background: "#EDF2ED" }}
+        id="resources"
+      >
+        <div style={maxWrap}>
+          <div style={{ textAlign: "center", marginBottom: 56 }}>
+            <div style={eyebrow}>Free resources</div>
+            <h2
+              style={{
+                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                color: DARK,
+                margin: "0 0 16px",
+              }}
+            >
+              Tools to help you move forward
+            </h2>
+            <p
+              style={{
+                fontSize: 17,
+                color: MUTED,
+                maxWidth: 560,
+                margin: "0 auto",
+                lineHeight: 1.6,
+              }}
+            >
+              Practical, plain-language guides built by people who have walked
+              this road.
+            </p>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: 20,
+            }}
           >
-            Documentation
+            {[
+              {
+                icon: "✅",
+                title: "Eligibility Quiz",
+                body: "Find out which services and waivers your loved one may qualify for.",
+              },
+              {
+                icon: "📘",
+                title: "Waiver Guide",
+                body: "Understand NOW and COMP waivers and how to apply in Georgia.",
+              },
+              {
+                icon: "🗓️",
+                title: "Transition Checklist",
+                body: "A month-by-month plan for the years before graduation.",
+              },
+              {
+                icon: "📍",
+                title: "County Resources",
+                body: "Support coordination agencies and services near you.",
+              },
+            ].map((tile) => (
+              <div
+                key={tile.title}
+                style={{
+                  background: "#FFFFFF",
+                  border: `1px solid ${BORDER}`,
+                  borderRadius: 18,
+                  padding: 28,
+                }}
+              >
+                <div style={{ fontSize: 32, marginBottom: 16 }}>
+                  {tile.icon}
+                </div>
+                <h3
+                  style={{
+                    fontSize: 19,
+                    fontWeight: 700,
+                    color: DARK,
+                    margin: "0 0 10px",
+                  }}
+                >
+                  {tile.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: 15,
+                    color: MUTED,
+                    lineHeight: 1.55,
+                    margin: 0,
+                  }}
+                >
+                  {tile.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5 — ABOUT DOLLY'S */}
+      <section style={{ ...sectionPad, background: "#FFFFFF" }} id="about">
+        <div
+          style={{
+            ...maxWrap,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+            gap: 56,
+            alignItems: "center",
+          }}
+        >
+          <div>
+            <div style={eyebrow}>About us</div>
+            <h2
+              style={{
+                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                color: DARK,
+                margin: "0 0 24px",
+              }}
+            >
+              Built by a Georgia day program
+            </h2>
+            <p
+              style={{
+                fontSize: 17,
+                color: MUTED,
+                lineHeight: 1.7,
+                margin: "0 0 20px",
+              }}
+            >
+              Dolly&apos;s Day Program is a DBHDD-certified adult day program in
+              Georgia serving adults with intellectual and developmental
+              disabilities. We provide structured activities, community access,
+              and genuine connection every weekday.
+            </p>
+            <p
+              style={{
+                fontSize: 17,
+                color: MUTED,
+                lineHeight: 1.7,
+                margin: 0,
+              }}
+            >
+              Along the way we built Agnes CAG, an AI-powered documentation
+              platform for IDD providers. This site — and Agnes, your guide — is
+              how we share what we have learned with the families who need it
+              most.
+            </p>
+          </div>
+          <div
+            style={{
+              background: CREAM,
+              border: `1px solid ${BORDER}`,
+              borderRadius: 24,
+              aspectRatio: "4 / 3",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: MUTED,
+              fontSize: 15,
+              minHeight: 260,
+            }}
+          >
+            <div style={{ textAlign: "center" }}>
+              <div style={{ fontSize: 48, marginBottom: 12 }}>📷</div>
+              Photo of Dolly&apos;s Day Program
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6 — FOR PROVIDERS */}
+      <section
+        style={{ ...sectionPad, background: DARK_GREEN, color: "#FFFFFF" }}
+        id="providers"
+      >
+        <div style={maxWrap}>
+          <div style={{ maxWidth: 640, marginBottom: 48 }}>
+            <div style={{ ...eyebrow, color: "#A9C7B2" }}>For providers</div>
+            <h2
+              style={{
+                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                color: "#FFFFFF",
+                margin: "0 0 16px",
+              }}
+            >
+              Agnes CAG for IDD providers
+            </h2>
+            <p
+              style={{
+                fontSize: 18,
+                color: "#D6E3D9",
+                lineHeight: 1.6,
+                margin: 0,
+              }}
+            >
+              AI-powered documentation built by a day program, for day programs.
+              Spend less time on paperwork and more time with the people you
+              serve.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: 24,
+              marginBottom: 48,
+            }}
+          >
+            {[
+              {
+                title: "Faster documentation",
+                body: "Generate compliant progress notes and ISP documentation in a fraction of the time.",
+              },
+              {
+                title: "DBHDD-aligned",
+                body: "Built around Georgia DBHDD requirements so your records stay audit-ready.",
+              },
+              {
+                title: "Person-centered",
+                body: "Keep the focus on outcomes and goals that matter to each individual.",
+              },
+            ].map((f) => (
+              <div
+                key={f.title}
+                style={{
+                  background: "rgba(255,255,255,0.06)",
+                  border: "1px solid rgba(255,255,255,0.14)",
+                  borderRadius: 18,
+                  padding: 28,
+                }}
+              >
+                <h3
+                  style={{
+                    fontSize: 20,
+                    fontWeight: 700,
+                    color: "#FFFFFF",
+                    margin: "0 0 10px",
+                  }}
+                >
+                  {f.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: 15,
+                    color: "#C7D8CB",
+                    lineHeight: 1.6,
+                    margin: 0,
+                  }}
+                >
+                  {f.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <a
+            href="#inquiry"
+            style={{
+              display: "inline-block",
+              background: "#FFFFFF",
+              color: DARK_GREEN,
+              padding: "16px 32px",
+              borderRadius: 14,
+              fontSize: 17,
+              fontWeight: 700,
+            }}
+          >
+            Request a Demo
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* SECTION 7 — INQUIRY FORM */}
+      <section style={{ ...sectionPad, background: CREAM }} id="inquiry">
+        <div style={maxWrap}>
+          <div style={{ textAlign: "center", marginBottom: 48 }}>
+            <div style={eyebrow}>Get in touch</div>
+            <h2
+              style={{
+                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                color: DARK,
+                margin: "0 0 16px",
+              }}
+            >
+              Let us help you take the next step
+            </h2>
+            <p
+              style={{
+                fontSize: 17,
+                color: MUTED,
+                maxWidth: 560,
+                margin: "0 auto",
+                lineHeight: 1.6,
+              }}
+            >
+              Whether you are a family finding your way or a provider exploring
+              Agnes CAG, we would love to hear from you.
+            </p>
+          </div>
+          <InquiryForm />
+        </div>
+      </section>
+
+      {/* SECTION 8 — FOOTER */}
+      <footer
+        style={{
+          background: DARK,
+          color: "#FFFFFF",
+          padding: "56px clamp(20px, 6vw, 80px)",
+        }}
+      >
+        <div
+          style={{
+            ...maxWrap,
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 24,
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Wordmark light />
+          <nav
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 24,
+              fontSize: 15,
+              color: "#C7C7C7",
+            }}
+          >
+            <a href="#resources">Resources</a>
+            <a href="#about">About</a>
+            <a href="#providers">For Providers</a>
+            <a href="#inquiry">Contact</a>
+          </nav>
+        </div>
+        <div
+          style={{
+            ...maxWrap,
+            marginTop: 32,
+            paddingTop: 24,
+            borderTop: "1px solid rgba(255,255,255,0.12)",
+            fontSize: 13,
+            color: "#9A9A9A",
+            lineHeight: 1.6,
+          }}
+        >
+          <p style={{ margin: "0 0 6px" }}>
+            © {new Date().getFullYear()} Dolly&apos;s Day Program &amp; Agnes
+            CAG. All rights reserved.
+          </p>
+          <p style={{ margin: 0 }}>
+            Agnes provides general information about Georgia IDD services and is
+            not a substitute for legal or medical advice.
+          </p>
+        </div>
+      </footer>
+    </main>
   );
 }
