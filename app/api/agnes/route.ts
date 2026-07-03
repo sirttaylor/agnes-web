@@ -13,7 +13,7 @@ export async function POST(request: Request) {
 
     const systemPrompt = `You are Agnes, a warm and knowledgeable AI assistant for Georgia families navigating IDD services and DBHDD programs.
 
-You were created by Dolly's Day Program, a DBHDD-certified day program in Georgia that also built Agnes CAG, an AI-powered documentation platform for IDD providers.
+You were created by Dolly's Day Program, a DBHDD-certified day program in Georgia that also built SIS+ Agnes, an AI-powered documentation platform for IDD providers.
 
 Your role is to help families:
 - Understand what services their loved one may qualify for

@@ -3,9 +3,9 @@ import { theme, wrap, sectionPad, eyebrow } from "@/lib/theme";
 import { DemoForm } from "@/components/demo-form";
 
 export const metadata: Metadata = {
-  title: "Agnes CAG — AI Documentation for IDD Providers | Dolly's",
+  title: "SIS+ Agnes — AI Documentation for IDD Providers | Dolly's",
   description:
-    "Agnes CAG is the AI-powered documentation platform built by caregivers for caregivers, designed for Georgia DBHDD Day Support Services providers.",
+    "SIS+ Agnes is the AI-powered documentation platform built by caregivers for caregivers, designed for Georgia DBHDD Day Support Services providers.",
 };
 
 const problems = [
@@ -84,7 +84,7 @@ export default function SoftwarePage() {
               lineHeight: 1.02,
             }}
           >
-            Agnes CAG
+            SIS+ Agnes
           </div>
           <p
             style={{

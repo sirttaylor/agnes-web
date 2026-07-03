@@ -7,9 +7,12 @@ export const theme = {
   muted: "#5A5A5A",
   border: "#E8E4DC",
   white: "#FFFFFF",
-  // Agnes CAG software brand
+  // SIS+ Agnes software brand
   cagBlack: "#0C0B09",
   cagBeige: "#C4B99A",
+  // expanded palette (V3)
+  amber: "#D4844A",
+  softBlue: "#4A7A9B",
 };
 
 export const wrap: React.CSSProperties = {
