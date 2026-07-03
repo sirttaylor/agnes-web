@@ -1,6 +1,14 @@
 import Link from "next/link";
-import { SlideHero } from "@/components/slide-hero";
+import { PhotoSlideshow } from "@/components/photo-slideshow";
 import { InquiryForm } from "@/components/inquiry-form";
+import {
+  InfinityMark,
+  CommunityMark,
+  ConnectionMark,
+  BloomMark,
+  HeartMark,
+  SymbolRibbon,
+} from "@/components/idd-art";
 
 const GREEN = "#4A7C59";
 const CREAM = "#F7F5F0";
@@ -45,8 +53,189 @@ const schedule = [
 export default function Home() {
   return (
     <main style={{ background: "#FFFFFF" }}>
-      {/* SECTION 1 — HERO SLIDESHOW */}
-      <SlideHero />
+      {/* SECTION 1 — SPLIT HERO: intro left, photo slideshow right */}
+      <section className="hero-split" style={{ background: CREAM }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            padding: "clamp(44px, 6vw, 88px) clamp(24px, 5vw, 72px)",
+            position: "relative",
+          }}
+        >
+          <div style={{ position: "absolute", top: 24, right: 28, opacity: 0.9 }}>
+            <InfinityMark size={92} />
+          </div>
+
+          <div style={{ marginBottom: 22 }}>
+            <div style={{ fontSize: 20, letterSpacing: "-0.01em" }}>
+              <span style={{ fontStyle: "italic", fontWeight: 800, color: GREEN }}>
+                Dolly&apos;s
+              </span>{" "}
+              <span style={{ fontWeight: 500, color: TEXT }}>Day Program</span>
+            </div>
+            <div style={{ fontSize: 12, color: "#8A8A8A", marginTop: 2 }}>
+              Winder, Georgia · DBHDD Region 2
+            </div>
+          </div>
+
+          <div style={eyebrow(GREEN)}>Welcome</div>
+          <h1
+            style={{
+              fontSize: "clamp(2.1rem, 4.6vw, 3.4rem)",
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+              color: TEXT,
+              lineHeight: 1.08,
+              margin: "0 0 20px",
+              maxWidth: 520,
+            }}
+          >
+            A warm community for adults with IDD in Georgia.
+          </h1>
+          <p
+            style={{
+              fontSize: 16,
+              color: MUTED,
+              lineHeight: 1.75,
+              margin: "0 0 28px",
+              maxWidth: 500,
+            }}
+          >
+            Dolly&apos;s Day Program is a DBHDD-certified adult day program in
+            Winder serving adults with intellectual and developmental
+            disabilities. We offer meaningful activities, genuine relationships,
+            community access, and a staff team that truly cares.
+          </p>
+
+          <div style={{ display: "flex", gap: 36, marginBottom: 30, flexWrap: "wrap" }}>
+            {[
+              ["14+", "individuals supported daily"],
+              ["DBHDD", "certified program"],
+              ["Winder, GA", "Barrow County · Region 2"],
+            ].map((s) => (
+              <div key={s[1]}>
+                <div style={{ fontSize: 26, fontWeight: 800, color: GREEN }}>{s[0]}</div>
+                <div style={{ fontSize: 11, color: "#8A8A8A" }}>{s[1]}</div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+            <Link
+              href="/program"
+              style={{
+                background: GREEN,
+                color: "white",
+                padding: "14px 26px",
+                borderRadius: 9999,
+                fontSize: 15,
+                fontWeight: 700,
+              }}
+            >
+              Learn About Our Program
+            </Link>
+            <Link
+              href="/#contact"
+              style={{
+                background: "transparent",
+                color: GREEN,
+                border: `1px solid ${GREEN}`,
+                padding: "14px 26px",
+                borderRadius: 9999,
+                fontSize: 15,
+                fontWeight: 700,
+              }}
+            >
+              Schedule a Visit
+            </Link>
+          </div>
+        </div>
+
+        {/* RIGHT — photo slideshow */}
+        <div className="hero-photo">
+          <PhotoSlideshow />
+        </div>
+      </section>
+
+      {/* SECTION 1.5 — THIS PLACE IS FOR YOU (IDD focus) */}
+      <section style={{ background: "#FFFFFF", ...sectionPad }}>
+        <div style={{ ...wrap, textAlign: "center" }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
+            <InfinityMark size={132} />
+          </div>
+          <div style={eyebrow(AMBER)}>For every kind of mind</div>
+          <h2 style={{ ...h2, color: TEXT, maxWidth: 720, margin: "0 auto 18px" }}>
+            This place is for you.
+          </h2>
+          <p
+            style={{
+              fontSize: 18,
+              color: MUTED,
+              lineHeight: 1.7,
+              maxWidth: 620,
+              margin: "0 auto 44px",
+            }}
+          >
+            At Dolly&apos;s Day Program you can make friends, learn new skills, go
+            on trips in the community, and have fun every day. However you think,
+            move, or communicate — you belong here.
+          </p>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+              gap: 20,
+            }}
+          >
+            {[
+              { mark: <CommunityMark size={120} />, title: "You belong", body: "A community that welcomes exactly who you are.", bg: "#F0F5F1" },
+              { mark: <ConnectionMark size={120} />, title: "Make friends", body: "Real friendships and people who are glad to see you.", bg: "#EDF2F6" },
+              { mark: <BloomMark size={104} />, title: "Grow every day", body: "Learn new skills at your own pace, your own way.", bg: "#FBF1E8" },
+              { mark: <HeartMark size={100} />, title: "You are valued", body: "Your gifts, your voice, and your choices matter here.", bg: "#F7EEEC" },
+            ].map((c) => (
+              <div
+                key={c.title}
+                className="lift-card"
+                style={{
+                  background: c.bg,
+                  border: `1px solid ${BORDER}`,
+                  borderRadius: 20,
+                  padding: "28px 24px",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  textAlign: "center",
+                }}
+              >
+                <div
+                  style={{
+                    height: 130,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginBottom: 8,
+                  }}
+                >
+                  {c.mark}
+                </div>
+                <h3 style={{ fontSize: 20, fontWeight: 800, color: TEXT, margin: "0 0 8px" }}>
+                  {c.title}
+                </h3>
+                <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.6, margin: 0 }}>
+                  {c.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ marginTop: 48 }}>
+            <SymbolRibbon />
+          </div>
+        </div>
+      </section>
 
       {/* SECTION 2 — QUICK ABOUT STRIP */}
       <section style={{ background: "#FFFFFF", padding: "0 clamp(16px, 5vw, 60px)" }}>

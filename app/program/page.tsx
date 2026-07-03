@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProgramContactForm } from "@/components/program-contact-form";
+import { InfinityMark, SymbolRibbon } from "@/components/idd-art";
 
 export const metadata: Metadata = {
   title: "Dolly's Day Program — Adult Day Support in Winder, Georgia",
@@ -90,9 +91,45 @@ export default function ProgramPage() {
         </div>
       </section>
 
+      {/* QUICK FACTS STRIP */}
+      <section style={{ background: "#FFFFFF", padding: "0 clamp(16px, 5vw, 60px)" }}>
+        <div
+          style={{
+            ...wrap,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            borderBottom: `1px solid ${BORDER}`,
+          }}
+        >
+          {[
+            ["📍", "Winder, Georgia", "30 Piedmont Dr, Barrow County"],
+            ["🏛️", "DBHDD Region 2", "State certified day program"],
+            ["👥", "Adults 18+", "Intellectual & developmental disabilities"],
+            ["🌿", "Powered by SIS+ Agnes", "AI-assisted care documentation"],
+          ].map((s, i, arr) => (
+            <div
+              key={s[1]}
+              style={{
+                padding: 24,
+                borderRight: i < arr.length - 1 ? `1px solid ${BORDER}` : "none",
+              }}
+            >
+              <div style={{ fontSize: 28, color: GREEN, marginBottom: 10 }}>{s[0]}</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: TEXT, marginBottom: 4 }}>
+                {s[1]}
+              </div>
+              <div style={{ fontSize: 11, color: "#8A8A8A", lineHeight: 1.5 }}>{s[2]}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* SECTION 1 — Welcome */}
       <section style={{ background: "#FFFFFF", ...sectionPad }}>
-        <div style={{ ...wrap, maxWidth: 780 }}>
+        <div style={{ ...wrap, maxWidth: 720, position: "relative", textAlign: "center" }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}>
+            <InfinityMark size={116} />
+          </div>
           <div style={eyebrow}>Welcome</div>
           <p style={p}>
             Welcome to Dolly&apos;s Day Program. We are a DBHDD-certified Adult Day
@@ -261,8 +298,73 @@ export default function ProgramPage() {
         </div>
       </section>
 
-      {/* SECTION 6 — Contact */}
+      {/* SECTION 5b — Location */}
       <section style={{ background: CREAM, ...sectionPad }}>
+        <div style={wrap}>
+          <div style={{ marginBottom: 36 }}>
+            <div style={eyebrow}>Find Us</div>
+            <h2 style={{ ...h2, margin: 0 }}>Located in Winder, Georgia</h2>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: 40,
+            }}
+          >
+            <div>
+              <div style={{ fontSize: 17, color: TEXT, lineHeight: 1.7, fontWeight: 600, marginBottom: 18 }}>
+                Dolly&apos;s Day Program
+                <br />
+                30 Piedmont Drive
+                <br />
+                Winder, GA 30680
+                <br />
+                <span style={{ fontWeight: 400, color: MUTED }}>
+                  DBHDD Region 2 · Barrow County
+                </span>
+              </div>
+              <p style={{ ...p, marginBottom: 0 }}>
+                We serve individuals from Barrow County and surrounding
+                communities. Transportation assistance available.
+              </p>
+            </div>
+            <a
+              href="https://maps.google.com/?q=30+Piedmont+Dr+Winder+GA+30680"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 12,
+                minHeight: 300,
+                borderRadius: 20,
+                border: `1px solid ${BORDER}`,
+                background: "linear-gradient(135deg, #EDF2ED 0%, #E3EBF0 100%)",
+                color: TEXT,
+                textAlign: "center",
+                padding: 24,
+              }}
+            >
+              <span style={{ fontSize: 44 }}>📍</span>
+              <span style={{ fontSize: 16, fontWeight: 700 }}>
+                30 Piedmont Dr, Winder, GA 30680
+              </span>
+              <span style={{ fontSize: 14, fontWeight: 700, color: GREEN, borderBottom: `2px solid ${GREEN}` }}>
+                Get Directions →
+              </span>
+            </a>
+          </div>
+          <div style={{ marginTop: 52 }}>
+            <SymbolRibbon />
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6 — Contact */}
+      <section style={{ background: "#FFFFFF", ...sectionPad }}>
         <div style={wrap}>
           <div style={{ textAlign: "center", marginBottom: 40 }}>
             <div style={eyebrow}>Get in Touch</div>

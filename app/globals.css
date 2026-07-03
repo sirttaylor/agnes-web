@@ -89,6 +89,26 @@ a {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
 }
 
+/* Split hero — intro on the left, photo slideshow on the right */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 640px;
+}
+.hero-photo {
+  min-height: 640px;
+}
+@media (max-width: 900px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hero-photo {
+    min-height: 320px;
+    order: -1;
+  }
+}
+
 /* Homepage "Our Program" opening section — two columns, stacks below 768px */
 .program-grid {
   display: grid;
