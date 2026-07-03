@@ -1,407 +1,185 @@
+import Link from "next/link";
+import { SlideHero } from "@/components/slide-hero";
 import { InquiryForm } from "@/components/inquiry-form";
 
 const GREEN = "#4A7C59";
 const CREAM = "#F7F5F0";
-const DARK = "#1A1A1A";
+const DARK = "#0C0B09";
+const BEIGE = "#C4B99A";
+const AMBER = "#D4844A";
+const BLUE = "#4A7A9B";
+const TEXT = "#1A1A1A";
 const MUTED = "#5A5A5A";
 const BORDER = "#E8E4DC";
-const DARK_GREEN = "#2F4A38";
-
-function Wordmark({ light = false }: { light?: boolean }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-        fontWeight: 800,
-        fontSize: 22,
-        letterSpacing: "-0.02em",
-        color: light ? "#FFFFFF" : GREEN,
-      }}
-    >
-      <span style={{ fontSize: 24 }}>🌿</span>
-      Agnes
-    </div>
-  );
-}
 
 const sectionPad: React.CSSProperties = {
-  padding: "clamp(64px, 9vw, 112px) clamp(20px, 6vw, 80px)",
+  padding: "clamp(56px, 8vw, 100px) clamp(20px, 6vw, 80px)",
 };
-
-const maxWrap: React.CSSProperties = {
-  maxWidth: 1120,
-  margin: "0 auto",
-  width: "100%",
-};
-
-const eyebrow: React.CSSProperties = {
+const wrap: React.CSSProperties = { maxWidth: 1120, margin: "0 auto", width: "100%" };
+const eyebrow = (color: string): React.CSSProperties => ({
   textTransform: "uppercase",
   letterSpacing: "0.12em",
-  fontSize: 13,
+  fontSize: 12,
   fontWeight: 700,
-  color: GREEN,
-  marginBottom: 16,
+  color,
+  marginBottom: 14,
+});
+const h2: React.CSSProperties = {
+  fontSize: "clamp(1.8rem, 4vw, 2.7rem)",
+  fontWeight: 800,
+  letterSpacing: "-0.02em",
+  lineHeight: 1.12,
+  margin: 0,
 };
+
+const schedule = [
+  ["8:30 AM", "Arrival and morning check-in"],
+  ["9:00 AM", "Morning group activity"],
+  ["10:30 AM", "Skill-building sessions"],
+  ["12:00 PM", "Lunch together"],
+  ["1:00 PM", "Community outing or afternoon activity"],
+  ["3:00 PM", "Wind-down and reflection"],
+  ["3:30 PM", "Departure"],
+];
 
 export default function Home() {
   return (
     <main style={{ background: "#FFFFFF" }}>
-      {/* OPENING SECTION — Our Program (Dolly's Day Program) */}
-      <section id="program" style={{ background: "#FFFFFF" }}>
-        <div className="program-grid">
-          {/* LEFT — photo placeholder */}
+      {/* SECTION 1 — HERO SLIDESHOW */}
+      <SlideHero />
+
+      {/* SECTION 2 — QUICK ABOUT STRIP */}
+      <section style={{ background: "#FFFFFF", padding: "0 clamp(16px, 5vw, 60px)" }}>
+        <div
+          style={{
+            ...wrap,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            borderBottom: `1px solid ${BORDER}`,
+          }}
+        >
+          {[
+            ["📍", "Winder, Georgia", "30 Piedmont Dr, Barrow County"],
+            ["🏛️", "DBHDD Region 2", "State certified day program"],
+            ["👥", "IDD Community", "Intellectual & developmental disabilities"],
+            ["🌿", "Powered by SIS+ Agnes", "AI-assisted care documentation"],
+          ].map((s, i, arr) => (
+            <div
+              key={s[1]}
+              style={{
+                padding: 24,
+                borderRight: i < arr.length - 1 ? `1px solid ${BORDER}` : "none",
+              }}
+            >
+              <div style={{ fontSize: 28, color: GREEN, marginBottom: 10 }}>{s[0]}</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: TEXT, marginBottom: 4 }}>
+                {s[1]}
+              </div>
+              <div style={{ fontSize: 11, color: "#8A8A8A", lineHeight: 1.5 }}>{s[2]}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 3 — WHO WE ARE */}
+      <section style={{ background: "#FFFFFF", ...sectionPad }}>
+        <div
+          style={{
+            ...wrap,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+            gap: 56,
+            alignItems: "center",
+          }}
+        >
+          <div>
+            <div style={eyebrow(GREEN)}>About Dolly&apos;s Day Program</div>
+            <h2 style={{ ...h2, color: TEXT, marginBottom: 24 }}>
+              More than a program. A community.
+            </h2>
+            <p style={pStyle}>
+              Dolly&apos;s Day Program is a DBHDD-certified Adult Day Support program
+              located in Winder, Georgia in DBHDD Region 2. We serve adults with
+              intellectual and developmental disabilities who deserve more than just
+              a place to go during the day. We offer meaningful activities, genuine
+              relationships, community access, and a staff team that truly cares.
+            </p>
+            <p style={pStyle}>
+              Our program is built on the belief that every person with IDD has
+              gifts, preferences, and the right to a life that matters. We work
+              alongside families, support coordinators, and the wider Georgia IDD
+              community to make that possible.
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 24 }}>
+              {[
+                "DBHDD certified and compliant",
+                "Located in Winder, Georgia serving Barrow County and surrounding areas",
+                "Powered by SIS+ Agnes AI documentation",
+                "Family-centered approach",
+              ].map((f) => (
+                <div key={f} style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                  <span
+                    style={{
+                      flexShrink: 0,
+                      width: 24,
+                      height: 24,
+                      borderRadius: "50%",
+                      background: GREEN,
+                      color: "white",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: 13,
+                      fontWeight: 700,
+                    }}
+                  >
+                    ✓
+                  </span>
+                  <span style={{ fontSize: 15, color: TEXT }}>{f}</span>
+                </div>
+              ))}
+            </div>
+          </div>
           <div
-            className="program-photo"
             style={{
-              background: "linear-gradient(135deg, #4A7C59 0%, #3a6347 100%)",
+              background: "#EDE8E0",
+              minHeight: 400,
+              borderRadius: 20,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              padding: 24,
+              color: "#9a917f",
+              fontSize: 15,
             }}
           >
-            <span
-              style={{
-                fontSize: 14,
-                color: "white",
-                opacity: 0.8,
-                textAlign: "center",
-              }}
-            >
-              📸 Photo of Dolly&apos;s Day Program
-            </span>
-          </div>
-
-          {/* RIGHT — story */}
-          <div
-            className="program-right"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-            }}
-          >
-            <div style={{ marginBottom: 32 }}>
-              <span
-                style={{
-                  fontStyle: "italic",
-                  fontWeight: 700,
-                  fontSize: 18,
-                  color: GREEN,
-                }}
-              >
-                Agnes
-              </span>
-              <div style={{ fontSize: 11, color: "#8A8A8A" }}>
-                by Dolly&apos;s Day Program
-              </div>
-            </div>
-
-            <div
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "1px",
-                color: GREEN,
-                marginBottom: 12,
-              }}
-            >
-              Welcome to Dolly&apos;s Day Program
-            </div>
-
-            <h2
-              style={{
-                fontSize: 32,
-                fontWeight: 800,
-                letterSpacing: "-1px",
-                color: DARK,
-                lineHeight: 1.2,
-                margin: "0 0 16px",
-              }}
-            >
-              A warm community for adults with IDD in Georgia.
-            </h2>
-
-            <p
-              style={{
-                fontSize: 15,
-                color: MUTED,
-                lineHeight: 1.8,
-                margin: "0 0 32px",
-              }}
-            >
-              Dolly&apos;s Day Program has supported adults with intellectual and
-              developmental disabilities in Georgia since we opened our doors. We
-              built Agnes, our AI-powered documentation platform, because we
-              believed caregivers deserved better tools and families deserved
-              better information. Everything on this site comes from what we have
-              learned walking alongside the individuals and families we serve.
-            </p>
-
-            <div style={{ display: "flex", gap: 40, marginBottom: 32 }}>
-              <div>
-                <div style={{ fontSize: 28, fontWeight: 800, color: GREEN }}>
-                  14+
-                </div>
-                <div style={{ fontSize: 11, color: "#8A8A8A" }}>
-                  individuals supported daily
-                </div>
-              </div>
-              <div>
-                <div style={{ fontSize: 28, fontWeight: 800, color: GREEN }}>
-                  DBHDD
-                </div>
-                <div style={{ fontSize: 11, color: "#8A8A8A" }}>
-                  certified program
-                </div>
-              </div>
-            </div>
-
-            <div className="program-actions">
-              <a
-                href="#contact"
-                className="program-btn"
-                style={{
-                  height: 48,
-                  padding: "0 24px",
-                  background: GREEN,
-                  color: "white",
-                  borderRadius: 9999,
-                  fontSize: 13,
-                  fontWeight: 700,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                Schedule a Visit
-              </a>
-              <a
-                href="/software"
-                className="program-btn"
-                style={{
-                  height: 48,
-                  padding: "0 24px",
-                  background: "transparent",
-                  border: `1px solid ${GREEN}`,
-                  color: GREEN,
-                  borderRadius: 9999,
-                  fontSize: 13,
-                  fontWeight: 700,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                Learn About Agnes CAG
-              </a>
-            </div>
+            Program photos coming soon
           </div>
         </div>
       </section>
 
-      {/* TRANSITION BAND — bridges into Life After the IEP */}
-      <div style={{ background: CREAM, padding: "32px 24px", textAlign: "center" }}>
-        <p
-          style={{
-            fontSize: 14,
-            color: MUTED,
-            fontStyle: "italic",
-            margin: 0,
-            lineHeight: 1.6,
-          }}
-        >
-          We also created a free resource for every Georgia family navigating
-          life after the IEP.
-        </p>
-        <div style={{ fontSize: 20, color: GREEN, marginTop: 8 }}>↓</div>
-      </div>
-
-      {/* SECTION 1 — HERO */}
-      <section
-        style={{
-          background: CREAM,
-          minHeight: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          position: "relative",
-        }}
-      >
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            textAlign: "center",
-            padding: "40px clamp(20px, 6vw, 80px) 80px",
-          }}
-        >
-          <div style={{ maxWidth: 760 }}>
-            <h1
-              style={{
-                fontSize: "clamp(2.6rem, 7vw, 4.75rem)",
-                fontWeight: 800,
-                letterSpacing: "-0.03em",
-                lineHeight: 1.05,
-                color: DARK,
-                margin: "0 0 24px",
-              }}
-            >
-              Life After the IEP.
-            </h1>
-            <p
-              style={{
-                fontSize: "clamp(1.1rem, 2.4vw, 1.5rem)",
-                color: MUTED,
-                lineHeight: 1.5,
-                margin: "0 0 40px",
-              }}
-            >
-              Helping Georgia families navigate adult disability services with
-              confidence.
-            </p>
-            <div
-              style={{
-                display: "flex",
-                gap: 16,
-                justifyContent: "center",
-                flexWrap: "wrap",
-              }}
-            >
-              <a
-                href="#contact"
-                style={{
-                  background: GREEN,
-                  color: "white",
-                  padding: "16px 32px",
-                  borderRadius: 14,
-                  fontSize: 17,
-                  fontWeight: 700,
-                }}
-              >
-                Get Your Free Guide
-              </a>
-              <a
-                href="#providers"
-                style={{
-                  background: "transparent",
-                  color: DARK,
-                  padding: "16px 32px",
-                  borderRadius: 14,
-                  fontSize: 17,
-                  fontWeight: 700,
-                  border: `1px solid ${BORDER}`,
-                }}
-              >
-                I am a Provider
-              </a>
-            </div>
-            <p style={{ marginTop: 24, fontSize: 14, color: MUTED }}>
-              Free. No spam. No sales pressure.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2 — THE MOMENT */}
-      <section style={{ ...sectionPad, background: "#FFFFFF" }}>
-        <div style={{ ...maxWrap, maxWidth: 780, textAlign: "center" }}>
-          <p
-            style={{
-              fontSize: "clamp(1.3rem, 3vw, 1.9rem)",
-              color: DARK,
-              lineHeight: 1.5,
-              fontWeight: 500,
-              margin: "0 0 40px",
-            }}
-          >
-            Every year in Georgia thousands of students with IDD graduate from
-            high school.
-          </p>
-          <blockquote
-            style={{
-              borderLeft: `4px solid ${GREEN}`,
-              paddingLeft: 28,
-              margin: "0 0 40px",
-              textAlign: "left",
-            }}
-          >
-            <p
-              style={{
-                fontSize: "clamp(1.6rem, 4vw, 2.5rem)",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
-                color: DARK,
-                lineHeight: 1.25,
-                margin: 0,
-              }}
-            >
-              &ldquo;On Friday they had a classroom. On Monday they have
-              nothing.&rdquo;
-            </p>
-          </blockquote>
-          <p
-            style={{
-              fontSize: "clamp(1.05rem, 2.2vw, 1.25rem)",
-              color: MUTED,
-              lineHeight: 1.6,
-              margin: 0,
-            }}
-          >
-            Most families are completely unprepared. We were too. That is why we
-            built this.
-          </p>
-        </div>
-      </section>
-
-      {/* SECTION 3 — THREE PATHS */}
-      <section style={{ ...sectionPad, background: CREAM }}>
-        <div style={maxWrap}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <div style={eyebrow}>Where are you today?</div>
-            <h2
-              style={{
-                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-                color: DARK,
-                margin: 0,
-              }}
-            >
-              Start where you are
+      {/* SECTION 4 — WHAT WE DO */}
+      <section style={{ background: CREAM, ...sectionPad }}>
+        <div style={wrap}>
+          <div style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 52px" }}>
+            <div style={eyebrow(GREEN)}>Our Program</div>
+            <h2 style={{ ...h2, color: TEXT }}>
+              A full day of meaningful activity and connection.
             </h2>
           </div>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
               gap: 24,
             }}
           >
             {[
-              {
-                icon: "🎓",
-                title: "Just graduated?",
-                body: "The school supports have ended and you are not sure what comes next. Start here to understand your options and first steps.",
-              },
-              {
-                icon: "⏳",
-                title: "On the waiting list?",
-                body: "You have applied for a NOW or COMP waiver and you are waiting. Learn what to do while you wait and how to prepare.",
-              },
-              {
-                icon: "🌱",
-                title: "Ready for day program?",
-                body: "You are looking for a meaningful day program with community, structure, and support. Let us help you find the right fit.",
-              },
-            ].map((card) => (
+              ["🎨", "Creative Arts", "Painting, music, drama, and creative expression activities that celebrate each person's unique talents."],
+              ["🚌", "Community Outings", "Regular trips into the community for shopping, dining, recreation, and civic participation."],
+              ["🎯", "Life Skills", "Daily living skills, communication practice, and goal-focused activities tied to each person's ISP."],
+            ].map((c) => (
               <div
-                key={card.title}
+                key={c[1]}
                 style={{
                   background: "#FFFFFF",
                   border: `1px solid ${BORDER}`,
@@ -409,65 +187,208 @@ export default function Home() {
                   padding: 32,
                 }}
               >
-                <div style={{ fontSize: 40, marginBottom: 20 }}>
-                  {card.icon}
-                </div>
-                <h3
-                  style={{
-                    fontSize: 22,
-                    fontWeight: 700,
-                    color: DARK,
-                    margin: "0 0 12px",
-                  }}
-                >
-                  {card.title}
+                <div style={{ fontSize: 38, marginBottom: 18 }}>{c[0]}</div>
+                <h3 style={{ fontSize: 21, fontWeight: 700, color: TEXT, margin: "0 0 10px" }}>
+                  {c[1]}
                 </h3>
-                <p
+                <p style={{ fontSize: 15, color: MUTED, lineHeight: 1.6, margin: 0 }}>{c[2]}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Daily schedule */}
+          <div
+            style={{
+              marginTop: 48,
+              background: "#FFFFFF",
+              border: `1px solid ${BORDER}`,
+              borderRadius: 20,
+              padding: "clamp(28px, 5vw, 44px)",
+              maxWidth: 720,
+              marginInline: "auto",
+            }}
+          >
+            <h3 style={{ fontSize: 22, fontWeight: 800, color: TEXT, margin: "0 0 24px" }}>
+              A Typical Day at Dolly&apos;s
+            </h3>
+            <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+              {schedule.map(([time, act], i) => (
+                <div
+                  key={time}
                   style={{
-                    fontSize: 16,
-                    color: MUTED,
-                    lineHeight: 1.6,
-                    margin: 0,
+                    display: "grid",
+                    gridTemplateColumns: "110px 1fr",
+                    gap: 16,
+                    padding: "14px 0",
+                    borderBottom: i < schedule.length - 1 ? `1px solid ${BORDER}` : "none",
+                    alignItems: "baseline",
                   }}
                 >
-                  {card.body}
-                </p>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: GREEN }}>{time}</span>
+                  <span style={{ fontSize: 16, color: TEXT }}>{act}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5 — OUR LOCATION */}
+      <section style={{ background: "#FFFFFF", ...sectionPad }}>
+        <div style={wrap}>
+          <div style={{ marginBottom: 40 }}>
+            <div style={eyebrow(GREEN)}>Find Us</div>
+            <h2 style={{ ...h2, color: TEXT }}>Located in Winder, Georgia</h2>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: 40,
+              alignItems: "stretch",
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  fontSize: 17,
+                  color: TEXT,
+                  lineHeight: 1.7,
+                  fontWeight: 600,
+                  marginBottom: 20,
+                }}
+              >
+                Dolly&apos;s Day Program
+                <br />
+                30 Piedmont Drive
+                <br />
+                Winder, GA 30680
+                <br />
+                <span style={{ fontWeight: 400, color: MUTED }}>
+                  DBHDD Region 2 · Barrow County
+                </span>
               </div>
+              <p style={{ ...pStyle, marginBottom: 20 }}>
+                We serve individuals from Barrow County and surrounding communities.
+                Transportation assistance available.
+              </p>
+              <div style={{ fontSize: 15, color: TEXT, lineHeight: 1.8, marginBottom: 24 }}>
+                <div>📞 <span style={{ color: MUTED }}>Phone: (coming soon)</span></div>
+                <div>✉️ <span style={{ color: MUTED }}>Email: (coming soon)</span></div>
+              </div>
+              <Link
+                href="/#contact"
+                style={{
+                  display: "inline-block",
+                  background: GREEN,
+                  color: "white",
+                  padding: "14px 28px",
+                  borderRadius: 12,
+                  fontSize: 15,
+                  fontWeight: 700,
+                }}
+              >
+                Schedule a Visit
+              </Link>
+            </div>
+
+            {/* Map placeholder */}
+            <a
+              href="https://maps.google.com/?q=30+Piedmont+Dr+Winder+GA+30680"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 12,
+                minHeight: 320,
+                borderRadius: 20,
+                border: `1px solid ${BORDER}`,
+                background:
+                  "linear-gradient(135deg, #EDF2ED 0%, #E3EBF0 100%)",
+                color: TEXT,
+                textAlign: "center",
+                padding: 24,
+              }}
+            >
+              <span style={{ fontSize: 46 }}>📍</span>
+              <span style={{ fontSize: 16, fontWeight: 700 }}>
+                30 Piedmont Dr, Winder, GA 30680
+              </span>
+              <span
+                style={{
+                  fontSize: 14,
+                  fontWeight: 700,
+                  color: GREEN,
+                  borderBottom: `2px solid ${GREEN}`,
+                }}
+              >
+                Get Directions →
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6 — FOR FAMILIES */}
+      <section
+        id="families"
+        style={{
+          background: "linear-gradient(135deg, #4A7C59 0%, #2D5A3E 100%)",
+          color: "white",
+          ...sectionPad,
+        }}
+      >
+        <div style={{ ...wrap, maxWidth: 820 }}>
+          <div style={eyebrow(BEIGE)}>Georgia Families</div>
+          <h2 style={{ ...h2, color: "white", marginBottom: 24 }}>Life After the IEP.</h2>
+          <p style={{ fontSize: 18, color: "rgba(255,255,255,0.9)", lineHeight: 1.7, margin: "0 0 16px" }}>
+            Every year thousands of students with IDD graduate from high school in
+            Georgia and their families face a difficult question: what comes next?
+          </p>
+          <p style={{ fontSize: 18, color: "rgba(255,255,255,0.9)", lineHeight: 1.7, margin: "0 0 32px" }}>
+            We created free resources to help Georgia families navigate DBHDD
+            services, waivers, and the transition to adult life.
+          </p>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            {[
+              ["Eligibility Quiz →", "/quiz"],
+              ["Waiver Guide →", "/waivers"],
+              ["Transition Checklist →", "/transition"],
+              ["County Resources →", "/resources"],
+            ].map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                style={{
+                  background: "white",
+                  color: GREEN,
+                  border: `1px solid white`,
+                  borderRadius: 9999,
+                  padding: "11px 20px",
+                  fontSize: 14,
+                  fontWeight: 700,
+                }}
+              >
+                {label}
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 4 — FREE RESOURCES */}
-      <section
-        style={{ ...sectionPad, background: "#EDF2ED" }}
-        id="resources"
-      >
-        <div style={maxWrap}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <div style={eyebrow}>Free resources</div>
-            <h2
-              style={{
-                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-                color: DARK,
-                margin: "0 0 16px",
-              }}
-            >
-              Tools to help you move forward
-            </h2>
-            <p
-              style={{
-                fontSize: 17,
-                color: MUTED,
-                maxWidth: 560,
-                margin: "0 auto",
-                lineHeight: 1.6,
-              }}
-            >
-              Practical, plain-language guides built by people who have walked
-              this road.
+      {/* SECTION 7 — IDD ART AND CULTURE */}
+      <section style={{ background: DARK, ...sectionPad }}>
+        <div style={wrap}>
+          <div style={{ maxWidth: 680, marginBottom: 44 }}>
+            <div style={eyebrow(BEIGE)}>The IDD Community</div>
+            <h2 style={{ ...h2, color: "white", marginBottom: 18 }}>Disability is diversity.</h2>
+            <p style={{ fontSize: 17, color: "rgba(255,255,255,0.7)", lineHeight: 1.7, margin: 0 }}>
+              Intellectual and developmental disabilities are part of the full
+              spectrum of human experience. At Dolly&apos;s Day Program we celebrate
+              every person&apos;s unique way of being in the world.
             </p>
           </div>
           <div
@@ -477,314 +398,146 @@ export default function Home() {
               gap: 20,
             }}
           >
+            <ArtTile bg={GREEN} label="Community" art="community" />
+            <ArtTile bg={AMBER} label="Individuality" art="zigzag" />
+            <ArtTile bg={BLUE} label="Connection" art="rings" />
+            <ArtTile bg={CREAM} label="Growth" art="radiate" dark />
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8 — SIS+ AGNES FOR PROVIDERS */}
+      <section style={{ background: CREAM, ...sectionPad }}>
+        <div style={{ ...wrap, maxWidth: 860, textAlign: "center" }}>
+          <div style={eyebrow(GREEN)}>For IDD Providers</div>
+          <h2 style={{ ...h2, color: TEXT, marginBottom: 12 }}>SIS+ Agnes</h2>
+          <p
+            style={{
+              fontSize: 18,
+              color: MUTED,
+              lineHeight: 1.6,
+              maxWidth: 560,
+              margin: "0 auto 32px",
+            }}
+          >
+            The AI documentation platform built inside a real day program.
+          </p>
+          <div
+            style={{
+              display: "flex",
+              gap: 12,
+              flexWrap: "wrap",
+              justifyContent: "center",
+              marginBottom: 36,
+            }}
+          >
             {[
-              {
-                icon: "✅",
-                title: "Eligibility Quiz",
-                body: "Find out which services and waivers your loved one may qualify for.",
-              },
-              {
-                icon: "📘",
-                title: "Waiver Guide",
-                body: "Understand NOW and COMP waivers and how to apply in Georgia.",
-              },
-              {
-                icon: "🗓️",
-                title: "Transition Checklist",
-                body: "A month-by-month plan for the years before graduation.",
-              },
-              {
-                icon: "📍",
-                title: "County Resources",
-                body: "Support coordination agencies and services near you.",
-              },
-            ].map((tile) => (
-              <div
-                key={tile.title}
+              "🎙️ Voice Documentation",
+              "🧠 Behavioral Prediction",
+              "📋 DBHDD Compliance",
+              "🎯 ISP Goal Tracking",
+              "👨‍👩‍👧 Family Portal",
+              "⚡ Real-Time Intelligence",
+            ].map((chip) => (
+              <span
+                key={chip}
                 style={{
                   background: "#FFFFFF",
                   border: `1px solid ${BORDER}`,
-                  borderRadius: 18,
-                  padding: 28,
+                  borderRadius: 9999,
+                  padding: "11px 20px",
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: TEXT,
                 }}
               >
-                <div style={{ fontSize: 32, marginBottom: 16 }}>
-                  {tile.icon}
-                </div>
-                <h3
-                  style={{
-                    fontSize: 19,
-                    fontWeight: 700,
-                    color: DARK,
-                    margin: "0 0 10px",
-                  }}
-                >
-                  {tile.title}
-                </h3>
-                <p
-                  style={{
-                    fontSize: 15,
-                    color: MUTED,
-                    lineHeight: 1.55,
-                    margin: 0,
-                  }}
-                >
-                  {tile.body}
-                </p>
-              </div>
+                {chip}
+              </span>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* SECTION 5 — ABOUT DOLLY'S */}
-      <section style={{ ...sectionPad, background: "#FFFFFF" }} id="about">
-        <div
-          style={{
-            ...maxWrap,
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: 56,
-            alignItems: "center",
-          }}
-        >
-          <div>
-            <div style={eyebrow}>About us</div>
-            <h2
-              style={{
-                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-                color: DARK,
-                margin: "0 0 24px",
-              }}
-            >
-              Built by a Georgia day program
-            </h2>
-            <p
-              style={{
-                fontSize: 17,
-                color: MUTED,
-                lineHeight: 1.7,
-                margin: "0 0 20px",
-              }}
-            >
-              Dolly&apos;s Day Program is a DBHDD-certified adult day program in
-              Georgia serving adults with intellectual and developmental
-              disabilities. We provide structured activities, community access,
-              and genuine connection every weekday.
-            </p>
-            <p
-              style={{
-                fontSize: 17,
-                color: MUTED,
-                lineHeight: 1.7,
-                margin: 0,
-              }}
-            >
-              Along the way we built Agnes CAG, an AI-powered documentation
-              platform for IDD providers. This site — and Agnes, your guide — is
-              how we share what we have learned with the families who need it
-              most.
-            </p>
-          </div>
-          <div
-            style={{
-              background: CREAM,
-              border: `1px solid ${BORDER}`,
-              borderRadius: 24,
-              aspectRatio: "4 / 3",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: MUTED,
-              fontSize: 15,
-              minHeight: 260,
-            }}
-          >
-            <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 48, marginBottom: 12 }}>📷</div>
-              Photo of Dolly&apos;s Day Program
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6 — FOR PROVIDERS */}
-      <section
-        style={{ ...sectionPad, background: DARK_GREEN, color: "#FFFFFF" }}
-        id="providers"
-      >
-        <div style={maxWrap}>
-          <div style={{ maxWidth: 640, marginBottom: 48 }}>
-            <div style={{ ...eyebrow, color: "#A9C7B2" }}>For providers</div>
-            <h2
-              style={{
-                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-                color: "#FFFFFF",
-                margin: "0 0 16px",
-              }}
-            >
-              Agnes CAG for IDD providers
-            </h2>
-            <p
-              style={{
-                fontSize: 18,
-                color: "#D6E3D9",
-                lineHeight: 1.6,
-                margin: 0,
-              }}
-            >
-              AI-powered documentation built by a day program, for day programs.
-              Spend less time on paperwork and more time with the people you
-              serve.
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: 24,
-              marginBottom: 48,
-            }}
-          >
-            {[
-              {
-                title: "Faster documentation",
-                body: "Generate compliant progress notes and ISP documentation in a fraction of the time.",
-              },
-              {
-                title: "DBHDD-aligned",
-                body: "Built around Georgia DBHDD requirements so your records stay audit-ready.",
-              },
-              {
-                title: "Person-centered",
-                body: "Keep the focus on outcomes and goals that matter to each individual.",
-              },
-            ].map((f) => (
-              <div
-                key={f.title}
-                style={{
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.14)",
-                  borderRadius: 18,
-                  padding: 28,
-                }}
-              >
-                <h3
-                  style={{
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: "#FFFFFF",
-                    margin: "0 0 10px",
-                  }}
-                >
-                  {f.title}
-                </h3>
-                <p
-                  style={{
-                    fontSize: 15,
-                    color: "#C7D8CB",
-                    lineHeight: 1.6,
-                    margin: 0,
-                  }}
-                >
-                  {f.body}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <a
-            href="#contact"
+          <Link
+            href="/software#demo"
             style={{
               display: "inline-block",
-              background: "#FFFFFF",
-              color: DARK_GREEN,
-              padding: "16px 32px",
-              borderRadius: 14,
-              fontSize: 17,
+              background: DARK,
+              color: "white",
+              padding: "15px 30px",
+              borderRadius: 12,
+              fontSize: 16,
               fontWeight: 700,
             }}
           >
             Request a Demo
-          </a>
+          </Link>
         </div>
       </section>
 
-      {/* SECTION 7 — INQUIRY FORM */}
-      <section style={{ ...sectionPad, background: CREAM }} id="contact">
-        <div style={maxWrap}>
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
-            <div style={eyebrow}>Get in touch</div>
-            <h2
-              style={{
-                fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-                color: DARK,
-                margin: "0 0 16px",
-              }}
-            >
-              Let us help you take the next step
+      {/* SECTION 9 — CONTACT FORM */}
+      <section id="contact" style={{ background: "#FFFFFF", ...sectionPad }}>
+        <div style={wrap}>
+          <div style={{ textAlign: "center", marginBottom: 44 }}>
+            <div style={eyebrow(GREEN)}>Get in touch</div>
+            <h2 style={{ ...h2, color: TEXT, marginBottom: 16 }}>
+              Get in Touch With Dolly&apos;s Day Program
             </h2>
             <p
               style={{
                 fontSize: 17,
                 color: MUTED,
-                maxWidth: 560,
+                maxWidth: 620,
                 margin: "0 auto",
                 lineHeight: 1.6,
               }}
             >
-              Whether you are a family finding your way or a provider exploring
-              Agnes CAG, we would love to hear from you.
+              Whether you are a family exploring options, an individual looking for a
+              community, or a provider interested in SIS+ Agnes, we would love to hear
+              from you.
             </p>
           </div>
           <InquiryForm />
         </div>
       </section>
 
-      {/* SECTION 8 — FOOTER */}
-      <footer
-        style={{
-          background: DARK,
-          color: "#FFFFFF",
-          padding: "56px clamp(20px, 6vw, 80px)",
-        }}
-      >
+      {/* FOOTER */}
+      <footer style={{ background: DARK, color: "white", padding: "56px clamp(20px, 6vw, 80px)" }}>
         <div
           style={{
-            ...maxWrap,
+            ...wrap,
             display: "flex",
             flexWrap: "wrap",
-            gap: 24,
+            gap: 32,
             justifyContent: "space-between",
-            alignItems: "center",
           }}
         >
-          <Wordmark light />
-          <nav
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 24,
-              fontSize: 15,
-              color: "#C7C7C7",
-            }}
-          >
-            <a href="#resources">Resources</a>
-            <a href="#about">About</a>
-            <a href="#providers">For Providers</a>
-            <a href="#contact">Contact</a>
+          <div>
+            <div style={{ fontWeight: 800, fontSize: 20, marginBottom: 12 }}>
+              🌿 Dolly&apos;s Day Program
+            </div>
+            <div style={{ fontSize: 14, color: "#B9B9B9", lineHeight: 1.7 }}>
+              30 Piedmont Drive, Winder, GA 30680
+              <br />
+              DBHDD Region 2 · Barrow County
+            </div>
+            <Link
+              href="/software"
+              style={{ display: "inline-block", marginTop: 14, fontSize: 14, color: BEIGE, fontWeight: 600 }}
+            >
+              Powered by SIS+ Agnes →
+            </Link>
+          </div>
+          <nav style={{ display: "flex", flexWrap: "wrap", gap: 24, fontSize: 15, color: "#C7C7C7", alignItems: "flex-start" }}>
+            <Link href="/program">Our Program</Link>
+            <Link href="/#families">For Families</Link>
+            <Link href="/waivers">Waivers</Link>
+            <Link href="/diagnoses">Diagnoses</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/software">SIS+ Agnes</Link>
+            <Link href="/#contact">Contact</Link>
           </nav>
         </div>
         <div
           style={{
-            ...maxWrap,
+            ...wrap,
             marginTop: 32,
             paddingTop: 24,
             borderTop: "1px solid rgba(255,255,255,0.12)",
@@ -794,15 +547,123 @@ export default function Home() {
           }}
         >
           <p style={{ margin: "0 0 6px" }}>
-            © {new Date().getFullYear()} Dolly&apos;s Day Program &amp; Agnes
-            CAG. All rights reserved.
+            © {new Date().getFullYear()} Dolly&apos;s Day Program. All rights reserved.
           </p>
           <p style={{ margin: 0 }}>
-            Agnes provides general information about Georgia IDD services and is
-            not a substitute for legal or medical advice.
+            Agnes provides general information about Georgia IDD services and is not a
+            substitute for legal or medical advice.
           </p>
         </div>
       </footer>
     </main>
+  );
+}
+
+const pStyle: React.CSSProperties = {
+  fontSize: 16,
+  color: MUTED,
+  lineHeight: 1.75,
+  margin: "0 0 16px",
+};
+
+function ArtTile({
+  bg,
+  label,
+  art,
+  dark = false,
+}: {
+  bg: string;
+  label: string;
+  art: "community" | "zigzag" | "rings" | "radiate";
+  dark?: boolean;
+}) {
+  const color = dark ? TEXT : "white";
+  const line = dark ? "rgba(12,11,9,0.10)" : "rgba(255,255,255,0.22)";
+  return (
+    <div
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        height: 200,
+        borderRadius: 20,
+        background: bg,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 12,
+      }}
+    >
+      {/* decorative art layer */}
+      {art === "community" && (
+        <div style={{ position: "absolute", inset: 0 }}>
+          <Circle size={90} top="50%" left="50%" border={line} />
+          <Circle size={26} top="24%" left="26%" fill={line} />
+          <Circle size={26} top="24%" left="74%" fill={line} />
+          <Circle size={26} top="76%" left="26%" fill={line} />
+          <Circle size={26} top="76%" left="74%" fill={line} />
+        </div>
+      )}
+      {art === "zigzag" && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `repeating-linear-gradient(45deg, ${line} 0 6px, transparent 6px 22px)`,
+          }}
+        />
+      )}
+      {art === "rings" && (
+        <div style={{ position: "absolute", inset: 0 }}>
+          <Circle size={80} top="50%" left="40%" border={line} thick />
+          <Circle size={80} top="50%" left="60%" border={line} thick />
+        </div>
+      )}
+      {art === "radiate" && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `repeating-conic-gradient(from 0deg at 50% 50%, ${line} 0deg 3deg, transparent 3deg 18deg)`,
+          }}
+        />
+      )}
+
+      <span style={{ position: "relative", fontSize: 18, fontWeight: 800, color }}>
+        {label}
+      </span>
+    </div>
+  );
+}
+
+function Circle({
+  size,
+  top,
+  left,
+  fill,
+  border,
+  thick = false,
+}: {
+  size: number;
+  top: string;
+  left: string;
+  fill?: string;
+  border?: string;
+  thick?: boolean;
+}) {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top,
+        left,
+        width: size,
+        height: size,
+        transform: "translate(-50%, -50%)",
+        borderRadius: "50%",
+        background: fill || "transparent",
+        border: border ? `${thick ? 3 : 2}px solid ${border}` : "none",
+      }}
+    />
   );
 }
