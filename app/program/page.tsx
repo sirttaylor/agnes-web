@@ -146,7 +146,7 @@ export default function ProgramPage() {
       </section>
 
       {/* SECTION 2 — Activities gallery */}
-      <section style={{ background: CREAM, ...sectionPad }}>
+      <section id="activities" style={{ background: CREAM, ...sectionPad }}>
         <div style={wrap}>
           <div style={{ marginBottom: 44 }}>
             <div style={eyebrow}>What We Do Every Day</div>
@@ -264,7 +264,7 @@ export default function ProgramPage() {
       </section>
 
       {/* SECTION 5 — How to join */}
-      <section style={{ background: "#FFFFFF", ...sectionPad }}>
+      <section id="join" style={{ background: "#FFFFFF", ...sectionPad }}>
         <div style={wrap}>
           <div style={{ marginBottom: 44 }}>
             <div style={eyebrow}>Getting Started</div>
@@ -299,7 +299,7 @@ export default function ProgramPage() {
       </section>
 
       {/* SECTION 5b — Location */}
-      <section style={{ background: CREAM, ...sectionPad }}>
+      <section id="location" style={{ background: CREAM, ...sectionPad }}>
         <div style={wrap}>
           <div style={{ marginBottom: 36 }}>
             <div style={eyebrow}>Find Us</div>
@@ -364,7 +364,7 @@ export default function ProgramPage() {
       </section>
 
       {/* SECTION 6 — Contact */}
-      <section style={{ background: "#FFFFFF", ...sectionPad }}>
+      <section id="contact" style={{ background: "#FFFFFF", ...sectionPad }}>
         <div style={wrap}>
           <div style={{ textAlign: "center", marginBottom: 40 }}>
             <div style={eyebrow}>Get in Touch</div>

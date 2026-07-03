@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { theme } from "@/lib/theme";
 
@@ -32,6 +32,16 @@ export function ProgramContactForm() {
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
+
+  // Pre-select "Schedule a visit" when arriving via a ?interest=visit link.
+  // Checks both the query string and the hash (links use /program#contact?interest=visit).
+  useEffect(() => {
+    const raw = window.location.search + window.location.hash;
+    if (/interest=visit/.test(raw)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setIntent("Schedule a visit");
+    }
+  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

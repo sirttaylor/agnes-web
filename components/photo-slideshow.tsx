@@ -5,15 +5,161 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
 
-// Placeholder "photo" slides — warm gradients + captions marking where real
-// program photos will go. Swap each for an <img> once photos are available.
-const PHOTOS = [
-  { icon: "🎨", caption: "Creative arts sessions", grad: "linear-gradient(135deg, #D4844A 0%, #C4733A 100%)" },
-  { icon: "🚌", caption: "Community outings", grad: "linear-gradient(135deg, #4A7A9B 0%, #3A6A8B 100%)" },
-  { icon: "🎵", caption: "Music and movement", grad: "linear-gradient(135deg, #6B5B95 0%, #574a7d 100%)" },
-  { icon: "🤝", caption: "Friendship and connection", grad: "linear-gradient(135deg, #4A7C59 0%, #2D5A3E 100%)" },
-  { icon: "🌟", caption: "Celebrating every person", grad: "linear-gradient(135deg, #C4614A 0%, #a84f3b 100%)" },
+type Art = "palette" | "road" | "waves" | "friends" | "star";
+
+const PHOTOS: { name: string; grad: string; art: Art }[] = [
+  { name: "Creative Arts", grad: "linear-gradient(135deg, #D4844A, #C4733A)", art: "palette" },
+  { name: "Community Outings", grad: "linear-gradient(135deg, #4A7C59, #2D5A3E)", art: "road" },
+  { name: "Music and Movement", grad: "linear-gradient(135deg, #4A7A9B, #3A6A8B)", art: "waves" },
+  { name: "Friendship", grad: "linear-gradient(135deg, #6B5B95, #5A4A84)", art: "friends" },
+  { name: "Celebrating Every Person", grad: "linear-gradient(135deg, #C4614A, #B4513A)", art: "star" },
 ];
+
+const W = "rgba(255,255,255,0.9)";
+const W6 = "rgba(255,255,255,0.6)";
+const W3 = "rgba(255,255,255,0.35)";
+
+function Illustration({ art }: { art: Art }) {
+  const box: React.CSSProperties = { position: "relative", width: 180, height: 150 };
+
+  if (art === "palette") {
+    // overlapping circles like a paint palette
+    const dots: [number, number, number, string][] = [
+      [40, 30, 62, W],
+      [96, 24, 52, "rgba(255,255,255,0.55)"],
+      [30, 82, 50, "rgba(255,255,255,0.45)"],
+      [92, 78, 66, "rgba(255,255,255,0.7)"],
+    ];
+    return (
+      <div style={box}>
+        {dots.map(([x, y, d, c], i) => (
+          <span
+            key={i}
+            style={{
+              position: "absolute",
+              left: x,
+              top: y,
+              width: d,
+              height: d,
+              borderRadius: "50%",
+              background: c,
+            }}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  if (art === "road") {
+    return (
+      <div style={box}>
+        {/* sun */}
+        <span
+          style={{
+            position: "absolute",
+            top: 8,
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: 46,
+            height: 46,
+            borderRadius: "50%",
+            background: W,
+          }}
+        />
+        {/* road (perspective trapezoid) */}
+        <span
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: 150,
+            height: 84,
+            background: W3,
+            clipPath: "polygon(38% 0, 62% 0, 100% 100%, 0 100%)",
+          }}
+        />
+        {/* dashed center line */}
+        <span
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: 6,
+            height: 84,
+            background: `repeating-linear-gradient(${W} 0 12px, transparent 12px 24px)`,
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (art === "waves") {
+    // equalizer / sound wave bars
+    const heights = [40, 78, 54, 100, 62, 88, 44];
+    return (
+      <div style={{ ...box, display: "flex", alignItems: "center", justifyContent: "center", gap: 9 }}>
+        {heights.map((h, i) => (
+          <span
+            key={i}
+            style={{
+              width: 12,
+              height: h,
+              borderRadius: 8,
+              background: i % 2 ? W6 : W,
+            }}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  if (art === "friends") {
+    return (
+      <div style={box}>
+        <span
+          style={{
+            position: "absolute",
+            top: 30,
+            left: 24,
+            width: 92,
+            height: 92,
+            borderRadius: "50%",
+            background: W6,
+          }}
+        />
+        <span
+          style={{
+            position: "absolute",
+            top: 30,
+            left: 66,
+            width: 92,
+            height: 92,
+            borderRadius: "50%",
+            background: W3,
+            border: `3px solid ${W}`,
+          }}
+        />
+      </div>
+    );
+  }
+
+  // star burst via clip-path
+  return (
+    <div style={{ ...box, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <span
+        style={{
+          width: 130,
+          height: 130,
+          background: W,
+          clipPath:
+            "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)",
+        }}
+      />
+    </div>
+  );
+}
 
 export function PhotoSlideshow() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
@@ -42,7 +188,7 @@ export function PhotoSlideshow() {
         <div style={{ display: "flex", height: "100%" }}>
           {PHOTOS.map((p) => (
             <div
-              key={p.caption}
+              key={p.name}
               style={{
                 flex: "0 0 100%",
                 minWidth: 0,
@@ -52,38 +198,25 @@ export function PhotoSlideshow() {
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: 16,
+                gap: 24,
                 position: "relative",
                 padding: 24,
               }}
             >
-              <span style={{ fontSize: 72 }}>{p.icon}</span>
-              <span
-                style={{
-                  fontSize: 18,
-                  fontWeight: 700,
-                  color: "white",
-                  textAlign: "center",
-                }}
-              >
-                {p.caption}
+              <Illustration art={p.art} />
+              <span style={{ fontSize: 24, fontWeight: 800, color: "white", textAlign: "center", letterSpacing: "-0.01em" }}>
+                {p.name}
               </span>
               <span
                 style={{
                   position: "absolute",
-                  top: 16,
-                  right: 16,
-                  background: "rgba(0,0,0,0.25)",
-                  color: "rgba(255,255,255,0.9)",
-                  fontSize: 11,
-                  fontWeight: 700,
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                  padding: "5px 12px",
-                  borderRadius: 9999,
+                  bottom: 44,
+                  fontSize: 12,
+                  color: "rgba(255,255,255,0.72)",
+                  fontWeight: 500,
                 }}
               >
-                📷 Photo
+                📷 Real photo coming soon
               </span>
             </div>
           ))}

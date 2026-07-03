@@ -198,7 +198,7 @@ export default async function BlogPostPage({
               community.
             </p>
             <Link
-              href="/#contact"
+              href="/program#contact?interest=visit"
               style={{
                 display: "inline-block",
                 background: "white",

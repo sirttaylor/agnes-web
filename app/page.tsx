@@ -69,15 +69,19 @@ export default function Home() {
           </div>
 
           <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: 20, letterSpacing: "-0.01em" }}>
-              <span style={{ fontStyle: "italic", fontWeight: 800, color: GREEN }}>
-                Dolly&apos;s
-              </span>{" "}
-              <span style={{ fontWeight: 500, color: TEXT }}>Day Program</span>
-            </div>
-            <div style={{ fontSize: 12, color: "#8A8A8A", marginTop: 2 }}>
-              Winder, Georgia · DBHDD Region 2
-            </div>
+            <span
+              style={{
+                display: "inline-block",
+                background: "#EAF3DE",
+                color: GREEN,
+                borderRadius: 9999,
+                padding: "6px 16px",
+                fontSize: 13,
+                fontWeight: 600,
+              }}
+            >
+              📍 Winder, Georgia · DBHDD Region 2
+            </span>
           </div>
 
           <div style={eyebrow(GREEN)}>Welcome</div>
@@ -137,7 +141,7 @@ export default function Home() {
               Learn About Our Program
             </Link>
             <Link
-              href="/#contact"
+              href="/program#contact?interest=visit"
               style={{
                 background: "transparent",
                 color: GREEN,
@@ -288,16 +292,22 @@ export default function Home() {
             </h2>
             <p style={pStyle}>
               Dolly&apos;s Day Program is a DBHDD-certified Adult Day Support program
-              located in Winder, Georgia in DBHDD Region 2. We serve adults with
-              intellectual and developmental disabilities who deserve more than just
-              a place to go during the day. We offer meaningful activities, genuine
-              relationships, community access, and a staff team that truly cares.
+              located at 30 Piedmont Drive in Winder, Georgia. We are proud to be
+              part of DBHDD Region 2, serving adults with intellectual and
+              developmental disabilities in Barrow County and surrounding
+              communities.
             </p>
             <p style={pStyle}>
-              Our program is built on the belief that every person with IDD has
-              gifts, preferences, and the right to a life that matters. We work
-              alongside families, support coordinators, and the wider Georgia IDD
-              community to make that possible.
+              Our program was founded on a simple belief: every person with IDD
+              deserves a full life. Not just a place to go during the day, but a
+              community where they are known by name, celebrated for who they are,
+              and supported to grow in ways that matter to them.
+            </p>
+            <p style={pStyle}>
+              We use SIS+ Agnes, our AI-powered care documentation platform, to
+              ensure every individual&apos;s goals, health, and progress are tracked
+              with precision and care. This means our staff spend less time on
+              paperwork and more time with the people they support.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 24 }}>
               {[
@@ -466,7 +476,7 @@ export default function Home() {
                 <div>✉️ <span style={{ color: MUTED }}>Email: (coming soon)</span></div>
               </div>
               <Link
-                href="/#contact"
+                href="/program#contact?interest=visit"
                 style={{
                   display: "inline-block",
                   background: GREEN,
@@ -688,60 +698,79 @@ export default function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer style={{ background: DARK, color: "white", padding: "56px clamp(20px, 6vw, 80px)" }}>
+      <footer style={{ background: DARK, color: "white", padding: "56px clamp(20px, 6vw, 80px) 40px" }}>
         <div
           style={{
             ...wrap,
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 32,
-            justifyContent: "space-between",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: 40,
           }}
         >
+          {/* Column 1 — brand + address */}
           <div>
-            <div style={{ fontWeight: 800, fontSize: 20, marginBottom: 12 }}>
-              🌿 Dolly&apos;s Day Program
+            <div style={{ fontSize: 24, marginBottom: 10 }}>🌿</div>
+            <div style={{ fontSize: 18, fontWeight: 800, marginBottom: 10 }}>
+              <span style={{ fontStyle: "italic", color: GREEN }}>Dolly&apos;s</span>{" "}
+              <span>Day Program</span>
             </div>
-            <div style={{ fontSize: 14, color: "#B9B9B9", lineHeight: 1.7 }}>
-              30 Piedmont Drive, Winder, GA 30680
+            <div style={{ fontSize: 12, color: "#9A9A9A", lineHeight: 1.8 }}>
+              30 Piedmont Drive
+              <br />
+              Winder, GA 30680
               <br />
               DBHDD Region 2 · Barrow County
             </div>
-            <Link
-              href="/software"
-              style={{ display: "inline-block", marginTop: 14, fontSize: 14, color: BEIGE, fontWeight: 600 }}
-            >
-              Powered by SIS+ Agnes →
+          </div>
+
+          {/* Column 2 — For Families */}
+          <FooterCol
+            title="For Families"
+            links={[
+              ["Waiver Guide", "/waivers"],
+              ["Take the Quiz", "/quiz"],
+              ["Transition Checklist", "/transition"],
+              ["Find Resources", "/resources"],
+              ["Diagnoses", "/diagnoses"],
+            ]}
+          />
+
+          {/* Column 3 — Our Program */}
+          <FooterCol
+            title="Our Program"
+            links={[
+              ["About Us", "/program"],
+              ["Activities", "/program#activities"],
+              ["How to Join", "/program#join"],
+              ["Location", "/program#location"],
+              ["Contact", "/#contact"],
+            ]}
+          />
+
+          {/* Column 4 — SIS+ Agnes */}
+          <div>
+            <div style={footerTitle}>SIS+ Agnes</div>
+            <p style={{ fontSize: 13, color: "#9A9A9A", lineHeight: 1.6, margin: "0 0 12px" }}>
+              AI documentation for IDD providers
+            </p>
+            <Link href="/software" style={{ fontSize: 14, color: BEIGE, fontWeight: 700 }}>
+              Learn more →
             </Link>
           </div>
-          <nav style={{ display: "flex", flexWrap: "wrap", gap: 24, fontSize: 15, color: "#C7C7C7", alignItems: "flex-start" }}>
-            <Link href="/program">Our Program</Link>
-            <Link href="/#families">For Families</Link>
-            <Link href="/waivers">Waivers</Link>
-            <Link href="/diagnoses">Diagnoses</Link>
-            <Link href="/blog">Blog</Link>
-            <Link href="/software">SIS+ Agnes</Link>
-            <Link href="/#contact">Contact</Link>
-          </nav>
         </div>
+
         <div
           style={{
             ...wrap,
-            marginTop: 32,
+            marginTop: 40,
             paddingTop: 24,
             borderTop: "1px solid rgba(255,255,255,0.12)",
-            fontSize: 13,
+            fontSize: 12,
             color: "#9A9A9A",
-            lineHeight: 1.6,
+            textAlign: "center",
           }}
         >
-          <p style={{ margin: "0 0 6px" }}>
-            © {new Date().getFullYear()} Dolly&apos;s Day Program. All rights reserved.
-          </p>
-          <p style={{ margin: 0 }}>
-            Agnes provides general information about Georgia IDD services and is not a
-            substitute for legal or medical advice.
-          </p>
+          © {new Date().getFullYear()} Dolly&apos;s Day Program. Powered by SIS+ Agnes.
         </div>
       </footer>
     </main>
@@ -754,6 +783,34 @@ const pStyle: React.CSSProperties = {
   lineHeight: 1.75,
   margin: "0 0 16px",
 };
+
+const footerTitle: React.CSSProperties = {
+  fontSize: 13,
+  fontWeight: 700,
+  color: "white",
+  marginBottom: 14,
+};
+
+function FooterCol({
+  title,
+  links,
+}: {
+  title: string;
+  links: [string, string][];
+}) {
+  return (
+    <div>
+      <div style={footerTitle}>{title}</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+        {links.map(([label, href]) => (
+          <Link key={href + label} href={href} style={{ fontSize: 13, color: "#C7C7C7" }}>
+            {label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function ArtTile({
   bg,

@@ -278,7 +278,7 @@ export default async function DiagnosisPage({
             }}
           >
             <Link
-              href="/#contact"
+              href="/program#contact?interest=visit"
               style={{
                 background: "white",
                 color: theme.darkGreen,

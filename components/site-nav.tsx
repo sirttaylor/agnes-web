@@ -123,14 +123,14 @@ export function SiteNav() {
         {/* Logo */}
         <Link href="/" onClick={closeMobile} style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ fontSize: 22 }}>🌿</span>
-          <span style={{ lineHeight: 1.15 }}>
-            <span style={{ display: "block", fontSize: 19, letterSpacing: "-0.01em" }}>
+          <span style={{ lineHeight: 1.1 }}>
+            <span style={{ display: "block", fontSize: 24, letterSpacing: "-0.02em" }}>
               <span style={{ fontStyle: "italic", fontWeight: 800, color: theme.green }}>
                 Dolly&apos;s
               </span>{" "}
-              <span style={{ fontWeight: 500, color: theme.dark }}>Day Program</span>
+              <span style={{ fontWeight: 800, color: theme.dark }}>Day Program</span>
             </span>
-            <span style={{ display: "block", fontSize: 10, color: theme.muted }}>
+            <span style={{ display: "block", fontSize: 11, color: theme.muted, marginTop: 1 }}>
               Powered by SIS+ Agnes
             </span>
           </span>
