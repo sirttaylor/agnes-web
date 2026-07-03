@@ -10,17 +10,17 @@ interface NavItem {
 }
 
 const familyLinks: NavItem[] = [
-  { label: "After Graduation", href: "/transition" },
+  { label: "Life After the IEP", href: "/#families" },
   { label: "Waiver Guide", href: "/waivers" },
-  { label: "Diagnoses", href: "/diagnoses" },
-  { label: "Find Resources", href: "/resources" },
   { label: "Take the Quiz", href: "/quiz" },
+  { label: "Resources", href: "/resources" },
 ];
 
-const resourceLinks: NavItem[] = [
+const topLinks: NavItem[] = [
+  { label: "Diagnoses", href: "/diagnoses" },
   { label: "Blog", href: "/blog" },
-  { label: "Transition Checklist", href: "/transition" },
-  { label: "County Resources", href: "/resources" },
+  { label: "SIS+ Agnes", href: "/software" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 function Dropdown({
@@ -37,11 +37,7 @@ function Dropdown({
   onLeave: () => void;
 }) {
   return (
-    <div
-      style={{ position: "relative" }}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-    >
+    <div style={{ position: "relative" }} onMouseEnter={onEnter} onMouseLeave={onLeave}>
       <button
         style={{
           background: "none",
@@ -98,9 +94,8 @@ function Dropdown({
 }
 
 export function SiteNav() {
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [openMenu, setOpenMenu] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
   const closeMobile = () => setMobileOpen(false);
 
   return (
@@ -126,89 +121,38 @@ export function SiteNav() {
         }}
       >
         {/* Logo */}
-        <Link
-          href="/"
-          onClick={closeMobile}
-          style={{ display: "flex", alignItems: "center", gap: 10 }}
-        >
+        <Link href="/" onClick={closeMobile} style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ fontSize: 22 }}>🌿</span>
-          <span style={{ lineHeight: 1.1 }}>
-            <span
-              style={{
-                display: "block",
-                fontStyle: "italic",
-                fontWeight: 800,
-                fontSize: 21,
-                color: theme.green,
-                letterSpacing: "-0.01em",
-              }}
-            >
-              Agnes
+          <span style={{ lineHeight: 1.15 }}>
+            <span style={{ display: "block", fontSize: 19, letterSpacing: "-0.01em" }}>
+              <span style={{ fontStyle: "italic", fontWeight: 800, color: theme.green }}>
+                Dolly&apos;s
+              </span>{" "}
+              <span style={{ fontWeight: 500, color: theme.dark }}>Day Program</span>
             </span>
-            <span
-              style={{ display: "block", fontSize: 11, color: theme.muted }}
-            >
-              by Dolly&apos;s Day Program
+            <span style={{ display: "block", fontSize: 10, color: theme.muted }}>
+              Powered by SIS+ Agnes
             </span>
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <nav
-          className="nav-desktop"
-          style={{ alignItems: "center", gap: 22 }}
-        >
-          <Link
-            href="/#program"
-            style={{ fontSize: 15, fontWeight: 600, color: theme.dark }}
-          >
+        <nav className="nav-desktop" style={{ alignItems: "center", gap: 22 }}>
+          <Link href="/program" style={navLink}>
             Our Program
           </Link>
           <Dropdown
             label="For Families"
             items={familyLinks}
-            open={openMenu === "families"}
-            onEnter={() => setOpenMenu("families")}
-            onLeave={() => setOpenMenu(null)}
+            open={openMenu}
+            onEnter={() => setOpenMenu(true)}
+            onLeave={() => setOpenMenu(false)}
           />
-          <Dropdown
-            label="Resources"
-            items={resourceLinks}
-            open={openMenu === "resources"}
-            onEnter={() => setOpenMenu("resources")}
-            onLeave={() => setOpenMenu(null)}
-          />
-          <Link
-            href="/software"
-            style={{ fontSize: 15, fontWeight: 600, color: theme.dark }}
-          >
-            For Providers
-          </Link>
-          <Link
-            href="/#about"
-            style={{ fontSize: 15, fontWeight: 600, color: theme.dark }}
-          >
-            About
-          </Link>
-          <Link
-            href="/#contact"
-            style={{ fontSize: 15, fontWeight: 600, color: theme.dark }}
-          >
-            Contact
-          </Link>
-          <Link
-            href="/quiz"
-            style={{
-              background: theme.green,
-              color: "white",
-              padding: "10px 18px",
-              borderRadius: 12,
-              fontSize: 15,
-              fontWeight: 700,
-            }}
-          >
-            Get Free Guide
-          </Link>
+          {topLinks.map((l) => (
+            <Link key={l.href} href={l.href} style={navLink}>
+              {l.label}
+            </Link>
+          ))}
         </nav>
 
         {/* Mobile hamburger */}
@@ -228,19 +172,13 @@ export function SiteNav() {
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              style={{
-                width: 24,
-                height: 2,
-                background: theme.dark,
-                borderRadius: 2,
-                display: "block",
-              }}
+              style={{ width: 24, height: 2, background: theme.dark, borderRadius: 2, display: "block" }}
             />
           ))}
         </button>
       </div>
 
-      {/* Mobile slide-down menu */}
+      {/* Mobile menu */}
       {mobileOpen && (
         <div
           className="nav-hamburger"
@@ -249,44 +187,29 @@ export function SiteNav() {
             padding: "8px 16px 20px",
             borderTop: `1px solid ${theme.border}`,
             background: theme.white,
-            gap: 4,
+            gap: 2,
           }}
         >
-          <MobileLink href="/#program" onNav={closeMobile}>
+          <MobileLink href="/program" onNav={closeMobile}>
             Our Program
           </MobileLink>
           <MobileGroup label="For Families" items={familyLinks} onNav={closeMobile} />
-          <MobileGroup label="Resources" items={resourceLinks} onNav={closeMobile} />
-          <MobileLink href="/software" onNav={closeMobile}>
-            For Providers
-          </MobileLink>
-          <MobileLink href="/#about" onNav={closeMobile}>
-            About
-          </MobileLink>
-          <MobileLink href="/#contact" onNav={closeMobile}>
-            Contact
-          </MobileLink>
-          <Link
-            href="/quiz"
-            onClick={closeMobile}
-            style={{
-              marginTop: 8,
-              background: theme.green,
-              color: "white",
-              padding: "12px 18px",
-              borderRadius: 12,
-              fontSize: 15,
-              fontWeight: 700,
-              textAlign: "center",
-            }}
-          >
-            Get Free Guide
-          </Link>
+          {topLinks.map((l) => (
+            <MobileLink key={l.href} href={l.href} onNav={closeMobile}>
+              {l.label}
+            </MobileLink>
+          ))}
         </div>
       )}
     </header>
   );
 }
+
+const navLink: React.CSSProperties = {
+  fontSize: 15,
+  fontWeight: 600,
+  color: theme.dark,
+};
 
 function MobileLink({
   href,
@@ -301,13 +224,7 @@ function MobileLink({
     <Link
       href={href}
       onClick={onNav}
-      style={{
-        display: "block",
-        padding: "12px 8px",
-        fontSize: 16,
-        fontWeight: 600,
-        color: theme.dark,
-      }}
+      style={{ display: "block", padding: "12px 8px", fontSize: 16, fontWeight: 600, color: theme.dark }}
     >
       {children}
     </Link>
@@ -324,7 +241,7 @@ function MobileGroup({
   onNav: () => void;
 }) {
   return (
-    <div style={{ padding: "8px 0", borderBottom: `1px solid ${theme.border}` }}>
+    <div style={{ padding: "8px 0", borderBottom: `1px solid ${theme.border}`, borderTop: `1px solid ${theme.border}` }}>
       <div
         style={{
           fontSize: 12,
@@ -342,13 +259,7 @@ function MobileGroup({
           key={it.label + it.href}
           href={it.href}
           onClick={onNav}
-          style={{
-            display: "block",
-            padding: "10px 16px",
-            fontSize: 15,
-            fontWeight: 500,
-            color: theme.dark,
-          }}
+          style={{ display: "block", padding: "10px 16px", fontSize: 15, fontWeight: 500, color: theme.dark }}
         >
           {it.label}
         </Link>
