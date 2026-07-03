@@ -48,6 +48,178 @@ const eyebrow: React.CSSProperties = {
 export default function Home() {
   return (
     <main style={{ background: "#FFFFFF" }}>
+      {/* OPENING SECTION — Our Program (Dolly's Day Program) */}
+      <section id="program" style={{ background: "#FFFFFF" }}>
+        <div className="program-grid">
+          {/* LEFT — photo placeholder */}
+          <div
+            className="program-photo"
+            style={{
+              background: "linear-gradient(135deg, #4A7C59 0%, #3a6347 100%)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 24,
+            }}
+          >
+            <span
+              style={{
+                fontSize: 14,
+                color: "white",
+                opacity: 0.8,
+                textAlign: "center",
+              }}
+            >
+              📸 Photo of Dolly&apos;s Day Program
+            </span>
+          </div>
+
+          {/* RIGHT — story */}
+          <div
+            className="program-right"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+            }}
+          >
+            <div style={{ marginBottom: 32 }}>
+              <span
+                style={{
+                  fontStyle: "italic",
+                  fontWeight: 700,
+                  fontSize: 18,
+                  color: GREEN,
+                }}
+              >
+                Agnes
+              </span>
+              <div style={{ fontSize: 11, color: "#8A8A8A" }}>
+                by Dolly&apos;s Day Program
+              </div>
+            </div>
+
+            <div
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                textTransform: "uppercase",
+                letterSpacing: "1px",
+                color: GREEN,
+                marginBottom: 12,
+              }}
+            >
+              Welcome to Dolly&apos;s Day Program
+            </div>
+
+            <h2
+              style={{
+                fontSize: 32,
+                fontWeight: 800,
+                letterSpacing: "-1px",
+                color: DARK,
+                lineHeight: 1.2,
+                margin: "0 0 16px",
+              }}
+            >
+              A warm community for adults with IDD in Georgia.
+            </h2>
+
+            <p
+              style={{
+                fontSize: 15,
+                color: MUTED,
+                lineHeight: 1.8,
+                margin: "0 0 32px",
+              }}
+            >
+              Dolly&apos;s Day Program has supported adults with intellectual and
+              developmental disabilities in Georgia since we opened our doors. We
+              built Agnes, our AI-powered documentation platform, because we
+              believed caregivers deserved better tools and families deserved
+              better information. Everything on this site comes from what we have
+              learned walking alongside the individuals and families we serve.
+            </p>
+
+            <div style={{ display: "flex", gap: 40, marginBottom: 32 }}>
+              <div>
+                <div style={{ fontSize: 28, fontWeight: 800, color: GREEN }}>
+                  14+
+                </div>
+                <div style={{ fontSize: 11, color: "#8A8A8A" }}>
+                  individuals supported daily
+                </div>
+              </div>
+              <div>
+                <div style={{ fontSize: 28, fontWeight: 800, color: GREEN }}>
+                  DBHDD
+                </div>
+                <div style={{ fontSize: 11, color: "#8A8A8A" }}>
+                  certified program
+                </div>
+              </div>
+            </div>
+
+            <div className="program-actions">
+              <a
+                href="#contact"
+                className="program-btn"
+                style={{
+                  height: 48,
+                  padding: "0 24px",
+                  background: GREEN,
+                  color: "white",
+                  borderRadius: 9999,
+                  fontSize: 13,
+                  fontWeight: 700,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                Schedule a Visit
+              </a>
+              <a
+                href="/software"
+                className="program-btn"
+                style={{
+                  height: 48,
+                  padding: "0 24px",
+                  background: "transparent",
+                  border: `1px solid ${GREEN}`,
+                  color: GREEN,
+                  borderRadius: 9999,
+                  fontSize: 13,
+                  fontWeight: 700,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                Learn About Agnes CAG
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TRANSITION BAND — bridges into Life After the IEP */}
+      <div style={{ background: CREAM, padding: "32px 24px", textAlign: "center" }}>
+        <p
+          style={{
+            fontSize: 14,
+            color: MUTED,
+            fontStyle: "italic",
+            margin: 0,
+            lineHeight: 1.6,
+          }}
+        >
+          We also created a free resource for every Georgia family navigating
+          life after the IEP.
+        </p>
+        <div style={{ fontSize: 20, color: GREEN, marginTop: 8 }}>↓</div>
+      </div>
+
       {/* SECTION 1 — HERO */}
       <section
         style={{

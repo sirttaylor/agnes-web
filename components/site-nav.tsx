@@ -158,6 +158,12 @@ export function SiteNav() {
           className="nav-desktop"
           style={{ alignItems: "center", gap: 22 }}
         >
+          <Link
+            href="/#program"
+            style={{ fontSize: 15, fontWeight: 600, color: theme.dark }}
+          >
+            Our Program
+          </Link>
           <Dropdown
             label="For Families"
             items={familyLinks}
@@ -246,6 +252,9 @@ export function SiteNav() {
             gap: 4,
           }}
         >
+          <MobileLink href="/#program" onNav={closeMobile}>
+            Our Program
+          </MobileLink>
           <MobileGroup label="For Families" items={familyLinks} onNav={closeMobile} />
           <MobileGroup label="Resources" items={resourceLinks} onNav={closeMobile} />
           <MobileLink href="/software" onNav={closeMobile}>

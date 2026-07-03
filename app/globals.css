@@ -68,6 +68,40 @@ a {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
 }
 
+/* Homepage "Our Program" opening section — two columns, stacks below 768px */
+.program-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.program-photo {
+  min-height: 480px;
+}
+.program-right {
+  padding: 64px 48px;
+}
+.program-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media (max-width: 768px) {
+  .program-grid {
+    grid-template-columns: 1fr;
+  }
+  .program-photo {
+    min-height: 240px;
+  }
+  .program-right {
+    padding: 40px 24px;
+  }
+  .program-actions {
+    flex-direction: column;
+  }
+  .program-btn {
+    width: 100%;
+  }
+}
+
 /* Print styles for the transition checklist page */
 @media print {
   .no-print {
