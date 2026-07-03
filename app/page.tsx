@@ -58,14 +58,6 @@ export default function Home() {
           position: "relative",
         }}
       >
-        <header
-          style={{
-            padding: "24px clamp(20px, 6vw, 80px)",
-          }}
-        >
-          <Wordmark />
-        </header>
-
         <div
           style={{
             flex: 1,
@@ -110,7 +102,7 @@ export default function Home() {
               }}
             >
               <a
-                href="#inquiry"
+                href="#contact"
                 style={{
                   background: GREEN,
                   color: "white",
@@ -535,7 +527,7 @@ export default function Home() {
           </div>
 
           <a
-            href="#inquiry"
+            href="#contact"
             style={{
               display: "inline-block",
               background: "#FFFFFF",
@@ -552,7 +544,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 7 — INQUIRY FORM */}
-      <section style={{ ...sectionPad, background: CREAM }} id="inquiry">
+      <section style={{ ...sectionPad, background: CREAM }} id="contact">
         <div style={maxWrap}>
           <div style={{ textAlign: "center", marginBottom: 48 }}>
             <div style={eyebrow}>Get in touch</div>
@@ -615,7 +607,7 @@ export default function Home() {
             <a href="#resources">Resources</a>
             <a href="#about">About</a>
             <a href="#providers">For Providers</a>
-            <a href="#inquiry">Contact</a>
+            <a href="#contact">Contact</a>
           </nav>
         </div>
         <div

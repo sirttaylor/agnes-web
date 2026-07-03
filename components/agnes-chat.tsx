@@ -18,6 +18,12 @@ export function AgnesChat() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
+  useEffect(() => {
+    const openHandler = () => setOpen(true);
+    window.addEventListener("agnes:open", openHandler);
+    return () => window.removeEventListener("agnes:open", openHandler);
+  }, []);
+
   const send = async () => {
     if (!input.trim() || loading) return;
 
