@@ -92,7 +92,7 @@ a {
 /* Split hero — intro on the left, photo slideshow on the right */
 .hero-split {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1fr 1fr;
   min-height: 640px;
 }
 .hero-photo {

@@ -64,11 +64,23 @@ export default function Home() {
             position: "relative",
           }}
         >
-          <div style={{ position: "absolute", top: 24, right: 28, opacity: 0.9 }}>
-            <InfinityMark size={92} />
+          {/* Section heading — leaf + Dolly's Day Program (moved out of the banner) */}
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>
+            <span style={{ fontSize: 40 }}>🌿</span>
+            <span
+              style={{
+                fontSize: "clamp(1.6rem, 3.4vw, 2.3rem)",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                lineHeight: 1.05,
+              }}
+            >
+              <span style={{ fontStyle: "italic", color: GREEN }}>Dolly&apos;s</span>{" "}
+              <span style={{ color: TEXT }}>Day Program</span>
+            </span>
           </div>
 
-          <div style={{ marginBottom: 22 }}>
+          <div style={{ marginBottom: 20 }}>
             <span
               style={{
                 display: "inline-block",
@@ -83,8 +95,6 @@ export default function Home() {
               📍 Winder, Georgia · DBHDD Region 2
             </span>
           </div>
-
-          <div style={eyebrow(GREEN)}>Welcome</div>
           <h1
             style={{
               fontSize: "clamp(2.1rem, 4.6vw, 3.4rem)",
