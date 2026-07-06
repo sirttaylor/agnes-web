@@ -9,92 +9,15 @@ interface NavItem {
   href: string;
 }
 
-const familyLinks: NavItem[] = [
-  { label: "Life After the IEP", href: "/#families" },
-  { label: "Waiver Guide", href: "/waivers" },
-  { label: "Take the Quiz", href: "/quiz" },
-  { label: "Resources", href: "/resources" },
-];
-
 const topLinks: NavItem[] = [
-  { label: "Diagnoses", href: "/diagnoses" },
-  { label: "Blog", href: "/blog" },
-  { label: "SIS+ Agnes", href: "/software" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Home", href: "/" },
+  { label: "Day Program", href: "/program" },
+  { label: "IDD / DBHDD", href: "/diagnoses" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Software", href: "/software" },
 ];
-
-function Dropdown({
-  label,
-  items,
-  open,
-  onEnter,
-  onLeave,
-}: {
-  label: string;
-  items: NavItem[];
-  open: boolean;
-  onEnter: () => void;
-  onLeave: () => void;
-}) {
-  return (
-    <div style={{ position: "relative" }} onMouseEnter={onEnter} onMouseLeave={onLeave}>
-      <button
-        style={{
-          background: "none",
-          border: "none",
-          font: "inherit",
-          fontSize: 15,
-          fontWeight: 600,
-          color: theme.dark,
-          cursor: "pointer",
-          padding: "8px 4px",
-          display: "flex",
-          alignItems: "center",
-          gap: 4,
-        }}
-      >
-        {label}
-        <span style={{ fontSize: 10, opacity: 0.6 }}>▾</span>
-      </button>
-      {open && (
-        <div
-          style={{
-            position: "absolute",
-            top: "100%",
-            left: 0,
-            minWidth: 220,
-            background: theme.white,
-            border: `1px solid ${theme.border}`,
-            borderRadius: 14,
-            boxShadow: "0 12px 32px rgba(0,0,0,0.10)",
-            padding: 8,
-            zIndex: 200,
-          }}
-        >
-          {items.map((it) => (
-            <Link
-              key={it.label + it.href}
-              href={it.href}
-              style={{
-                display: "block",
-                padding: "10px 14px",
-                borderRadius: 10,
-                fontSize: 14,
-                fontWeight: 500,
-                color: theme.dark,
-              }}
-            >
-              {it.label}
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 export function SiteNav() {
-  const [openMenu, setOpenMenu] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
 
@@ -120,34 +43,28 @@ export function SiteNav() {
           gap: 24,
         }}
       >
-        {/* Logo */}
-        <Link href="/" onClick={closeMobile} style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        {/* Compact logo mark — banner reads only "Powered by SIS+ Agnes" */}
+        <Link
+          href="/"
+          onClick={closeMobile}
+          style={{ display: "flex", alignItems: "center", gap: 8 }}
+        >
           <span style={{ fontSize: 22 }}>🌿</span>
-          <span style={{ lineHeight: 1.1 }}>
-            <span style={{ display: "block", fontSize: 24, letterSpacing: "-0.02em" }}>
-              <span style={{ fontStyle: "italic", fontWeight: 800, color: theme.green }}>
-                Dolly&apos;s
-              </span>{" "}
-              <span style={{ fontWeight: 800, color: theme.dark }}>Day Program</span>
-            </span>
-            <span style={{ display: "block", fontSize: 11, color: theme.muted, marginTop: 1 }}>
-              Powered by SIS+ Agnes
-            </span>
+          <span
+            style={{
+              fontSize: 13,
+              fontWeight: 700,
+              color: theme.muted,
+              letterSpacing: "-0.01em",
+            }}
+          >
+            Powered by{" "}
+            <span style={{ color: theme.green }}>SIS+ Agnes</span>
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <nav className="nav-desktop" style={{ alignItems: "center", gap: 22 }}>
-          <Link href="/program" style={navLink}>
-            Our Program
-          </Link>
-          <Dropdown
-            label="For Families"
-            items={familyLinks}
-            open={openMenu}
-            onEnter={() => setOpenMenu(true)}
-            onLeave={() => setOpenMenu(false)}
-          />
+        <nav className="nav-desktop" style={{ alignItems: "center", gap: 24 }}>
           {topLinks.map((l) => (
             <Link key={l.href} href={l.href} style={navLink}>
               {l.label}
@@ -190,10 +107,6 @@ export function SiteNav() {
             gap: 2,
           }}
         >
-          <MobileLink href="/program" onNav={closeMobile}>
-            Our Program
-          </MobileLink>
-          <MobileGroup label="For Families" items={familyLinks} onNav={closeMobile} />
           {topLinks.map((l) => (
             <MobileLink key={l.href} href={l.href} onNav={closeMobile}>
               {l.label}
@@ -228,42 +141,5 @@ function MobileLink({
     >
       {children}
     </Link>
-  );
-}
-
-function MobileGroup({
-  label,
-  items,
-  onNav,
-}: {
-  label: string;
-  items: NavItem[];
-  onNav: () => void;
-}) {
-  return (
-    <div style={{ padding: "8px 0", borderBottom: `1px solid ${theme.border}`, borderTop: `1px solid ${theme.border}` }}>
-      <div
-        style={{
-          fontSize: 12,
-          fontWeight: 700,
-          textTransform: "uppercase",
-          letterSpacing: "0.1em",
-          color: theme.muted,
-          padding: "4px 8px",
-        }}
-      >
-        {label}
-      </div>
-      {items.map((it) => (
-        <Link
-          key={it.label + it.href}
-          href={it.href}
-          onClick={onNav}
-          style={{ display: "block", padding: "10px 16px", fontSize: 15, fontWeight: 500, color: theme.dark }}
-        >
-          {it.label}
-        </Link>
-      ))}
-    </div>
   );
 }
